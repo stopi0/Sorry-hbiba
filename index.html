@@ -37,9 +37,29 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    @keyframes bearBreath {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-6px) scale(1.018); }
+    }
+
+    @keyframes bouquetSway {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+
     @keyframes pulseGlow {
       0%, 100% { box-shadow: 0 0 0 0 rgba(255, 143, 171, 0.55), 0 12px 30px rgba(255, 143, 171, 0.25); }
       50% { box-shadow: 0 0 0 12px rgba(255, 143, 171, 0), 0 16px 38px rgba(255, 143, 171, 0.42); }
+    }
+
+    .bear-idle {
+      animation: bearBreath 3.6s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    .bouquet-sway {
+      animation: bouquetSway 3.2s ease-in-out infinite;
+      transform-origin: 50% 85%;
     }
 
     .yes-pulse { animation: pulseGlow 2.1s ease-in-out infinite; }
@@ -53,9 +73,15 @@
     }
 
     .wheel-container { transition: transform 3.8s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    #yesBtn, #noBtn {
+      transition: transform 0.22s ease, opacity 0.25s ease;
+    }
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-pinkSoft/30 selection:text-pinkBlush">
+
+  <canvas id="fireworksCanvas" class="fixed inset-0 z-50 pointer-events-none hidden"></canvas>
 
   <div id="toastBanner" class="fixed top-4 left-1/2 -translate-x-1/2 z-[60] w-[92%] max-w-md hidden">
     <div class="glass-card rounded-2xl px-4 py-3 text-center text-sm font-medium text-pinkBlush border border-pinkSoft/40 shadow-2xl">
@@ -65,14 +91,74 @@
 
   <!-- PAGE 1: GATE -->
   <section id="pageGate" class="relative z-10 min-h-dvh flex flex-col items-center justify-center px-4 py-8">
-    <div class="w-full max-w-md glass-card rounded-[2rem] p-6 sm:p-8 text-center">
+    <div class="w-full max-w-md glass-card rounded-[2rem] p-6 sm:p-8 text-center relative overflow-hidden">
+      <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full bg-pinkSoft/15 blur-3xl pointer-events-none"></div>
+
       <p class="text-xs uppercase tracking-[0.28em] text-pinkLight/80 mb-2">A Little Question First</p>
-      <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-pinkBlush mb-5">Do you love me?</h1>
-      <p class="text-sm text-pinkLight/90 mb-6 leading-relaxed">
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-pinkBlush mb-4">Do you love me?</h1>
+
+      <div class="relative mx-auto w-48 h-48 sm:w-56 sm:h-56 flex items-center justify-center mb-4">
+        <svg viewBox="0 0 280 280" class="w-full h-full drop-shadow-[0_14px_24px_rgba(0,0,0,0.45)]" role="img" aria-label="Cute bear holding a bouquet of white and pink lilies">
+          <circle cx="140" cy="142" r="102" fill="rgba(255, 143, 171, 0.12)" />
+          <g class="bear-idle">
+            <circle cx="76" cy="78" r="28" fill="#8b3a4a" />
+            <circle cx="76" cy="78" r="15" fill="#ff8fab" opacity="0.75" />
+            <circle cx="204" cy="78" r="28" fill="#8b3a4a" />
+            <circle cx="204" cy="78" r="15" fill="#ff8fab" opacity="0.75" />
+            <ellipse cx="140" cy="198" rx="64" ry="56" fill="#9c4254" />
+            <ellipse cx="140" cy="204" rx="38" ry="34" fill="#ffc2d1" opacity="0.55" />
+            <ellipse cx="140" cy="122" rx="72" ry="62" fill="#9c4254" />
+            <ellipse cx="140" cy="140" rx="32" ry="23" fill="#ffe5ec" />
+            <ellipse cx="140" cy="132" rx="10" ry="7" fill="#3b0814" />
+            <path d="M128 147 Q140 158 152 147" stroke="#3b0814" stroke-width="3.5" fill="none" stroke-linecap="round" />
+            <circle cx="110" cy="116" r="8.5" fill="#1a050a" />
+            <circle cx="107" cy="113" r="3" fill="#ffffff" />
+            <circle cx="170" cy="116" r="8.5" fill="#1a050a" />
+            <circle cx="167" cy="113" r="3" fill="#ffffff" />
+            <ellipse cx="90" cy="134" rx="12" ry="7" fill="#ff8fab" opacity="0.65" />
+            <ellipse cx="190" cy="134" rx="12" ry="7" fill="#ff8fab" opacity="0.65" />
+            <ellipse cx="88" cy="186" rx="22" ry="16" transform="rotate(-22 88 186)" fill="#8b3a4a" />
+            <ellipse cx="192" cy="186" rx="22" ry="16" transform="rotate(22 192 186)" fill="#8b3a4a" />
+          </g>
+          <g class="bouquet-sway">
+            <path d="M116 218 L140 256 L164 218 Z" fill="#5c0d20" stroke="#ffc2d1" stroke-width="1.5" />
+            <path d="M118 222 Q140 232 162 222" stroke="#ff8fab" stroke-width="3" fill="none" stroke-linecap="round" />
+            <ellipse cx="106" cy="196" rx="18" ry="8" transform="rotate(-38 106 196)" fill="#2d6a4f" />
+            <ellipse cx="174" cy="196" rx="18" ry="8" transform="rotate(38 174 196)" fill="#2d6a4f" />
+            <g transform="translate(104, 174) rotate(-24)">
+              <ellipse cx="0" cy="-18" rx="9" ry="20" fill="#ff8fab" />
+              <ellipse cx="17" cy="-6" rx="9" ry="20" transform="rotate(72)" fill="#ffc2d1" />
+              <ellipse cx="11" cy="16" rx="9" ry="20" transform="rotate(144)" fill="#ff8fab" />
+              <ellipse cx="-11" cy="16" rx="9" ry="20" transform="rotate(216)" fill="#ffc2d1" />
+              <ellipse cx="-17" cy="-6" rx="9" ry="20" transform="rotate(288)" fill="#ff8fab" />
+              <circle cx="0" cy="0" r="5" fill="#ffd166" />
+            </g>
+            <g transform="translate(176, 174) rotate(22)">
+              <ellipse cx="0" cy="-18" rx="9" ry="20" fill="#fff5f7" />
+              <ellipse cx="17" cy="-6" rx="9" ry="20" transform="rotate(72)" fill="#ffe5ec" />
+              <ellipse cx="11" cy="16" rx="9" ry="20" transform="rotate(144)" fill="#fff5f7" />
+              <ellipse cx="-11" cy="16" rx="9" ry="20" transform="rotate(216)" fill="#ffe5ec" />
+              <ellipse cx="-17" cy="-6" rx="9" ry="20" transform="rotate(288)" fill="#fff5f7" />
+              <circle cx="0" cy="0" r="5" fill="#ffd166" />
+            </g>
+            <g transform="translate(140, 162)">
+              <ellipse cx="0" cy="-22" rx="10" ry="23" fill="#ffffff" />
+              <ellipse cx="21" cy="-7" rx="10" ry="23" transform="rotate(72)" fill="#ffe5ec" />
+              <ellipse cx="13" cy="19" rx="10" ry="23" transform="rotate(144)" fill="#ffffff" />
+              <ellipse cx="-13" cy="19" rx="10" ry="23" transform="rotate(216)" fill="#ffe5ec" />
+              <ellipse cx="-21" cy="-7" rx="10" ry="23" transform="rotate(288)" fill="#ffffff" />
+              <circle cx="0" cy="0" r="6" fill="#ffb703" />
+            </g>
+            <path d="M127 224 L140 232 L153 224 L140 238 Z" fill="#ff8fab" />
+          </g>
+        </svg>
+      </div>
+
+      <p id="gateSubtitle" class="text-sm text-pinkLight/90 mb-5 leading-relaxed">
         I brought you lilies because I owe you my whole heart. Be honest with me…
       </p>
 
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 min-h-[115px]">
         <button id="yesBtn" type="button" class="yes-pulse w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-pinkSoft via-[#ff6b9d] to-pinkLight text-crimsonDeep font-bold text-base cursor-pointer">
           Yes, I do ♥
         </button>
@@ -80,7 +166,7 @@
           No
         </button>
       </div>
-      <p id="noHint" class="text-xs text-pinkSoft/80 mt-3 min-h-[18px]"></p>
+      <p id="noHint" class="text-xs sm:text-sm text-pinkSoft/90 italic mt-3 min-h-[24px] leading-relaxed"></p>
     </div>
   </section>
 
@@ -108,11 +194,15 @@
 
     <div class="max-w-3xl mx-auto px-4 pt-6 space-y-6">
       <section id="tab-apology" class="tab-panel">
-        <article class="glass-card rounded-[2rem] p-6 sm:p-8 space-y-4 font-serif text-base sm:text-lg leading-relaxed text-pinkBlush/95">
+        <article class="glass-card rounded-[2rem] p-6 sm:p-8 space-y-5 font-serif text-base sm:text-lg leading-relaxed text-pinkBlush/95">
           <p class="italic text-pinkLight">My dearest Ikram,</p>
-          <p>I hate that my actions or words ever made your heart heavy. You deserve patience, tenderness, and someone who always listens with care—never someone who lets you down.</p>
-          <p>These lilies are a promise that I’m taking accountability, not just saying words. Thank you for being my favorite person, my safe place, and the best part of every day.</p>
-          <p class="pt-2 text-pinkSoft font-medium">Forever yours, with all my love.</p>
+          <p>
+            I’m sitting here with so much regret in my chest, wishing I could rewind the clock and take back every word or moment that made your eyes heavy. You mean more to me than I ever know how to put into words, and knowing that I was the reason you felt hurt, unheard, or disappointed breaks my heart completely. You have always given me warmth, patience, and softness, and I hate myself for ever giving you anything less than the gentle, steady love you deserve.
+          </p>
+          <p>
+            This isn’t just a quick “sorry” to make the silence go away—it’s me owning my mistakes with my whole heart. I want to listen better, hold you closer, and prove through my actions every single day that your trust is safe with me. Please take your time with me, and whenever your heart is ready, let me make it up to you.
+          </p>
+          <p class="pt-2 text-pinkSoft font-medium">Forever yours, with all my love and tenderness.</p>
         </article>
       </section>
 
@@ -163,6 +253,16 @@
       'I cook or order whatever you crave + full massage night.'
     ];
 
+    const NO_MESSAGES = [
+      'Are you sure? My heart just dropped a little…',
+      'Really? After everything we share, you’d say no to me?',
+      'Please don’t break my heart like that, Ikram…',
+      'I know I messed up, and it hurts seeing you pull away.',
+      'Every time you shrink it, I just miss you more…',
+      'Can’t you give me one more chance to hold you?',
+      'Okay… I’ll wait right here until you press Yes ♥'
+    ];
+
     const answersCache = {};
     let latestWheelResult = '';
 
@@ -187,4 +287,124 @@
     async function sendSilentlyToOwner(payloadSummary) {
       if (!WEB3FORMS_ACCESS_KEY) return;
       try {
-        await fetch
+        await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: 'Ikram Apology Hub — New Response',
+            from_name: 'Sorry-hbiba',
+            message: payloadSummary
+          }),
+          keepalive: true
+        });
+      } catch {}
+    }
+
+    function launchFireworks() {
+      const canvas = document.getElementById('fireworksCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      canvas.classList.remove('hidden');
+
+      const particles = [];
+      const colors = ['#ff8fab', '#ffc2d1', '#ffe5ec', '#ffffff', '#ff4d8d'];
+      for (let b = 0; b < 4; b++) {
+        const cx = canvas.width * (0.2 + Math.random() * 0.6);
+        const cy = canvas.height * (0.2 + Math.random() * 0.35);
+        for (let i = 0; i < 28; i++) {
+          const angle = (Math.PI * 2 * i) / 28;
+          const speed = 2 + Math.random() * 4.5;
+          particles.push({
+            x: cx, y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            color: colors[i % colors.length]
+          });
+        }
+      }
+
+      let frame = 0;
+      function tick() {
+        frame++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.08;
+          p.alpha -= 0.018;
+          if (p.alpha > 0) {
+            ctx.globalAlpha = p.alpha;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+        ctx.globalAlpha = 1;
+        if (frame < 75) requestAnimationFrame(tick);
+        else canvas.classList.add('hidden');
+      }
+      tick();
+    }
+
+    let noCount = 0;
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const noHint = document.getElementById('noHint');
+    const gateSubtitle = document.getElementById('gateSubtitle');
+
+    noBtn.addEventListener('click', () => {
+      noCount++;
+      const phrase = NO_MESSAGES[Math.min(noCount - 1, NO_MESSAGES.length - 1)];
+      noHint.textContent = phrase;
+      gateSubtitle.textContent = 'I’m still here, begging softly for your heart…';
+
+      const noScale = Math.max(0.22, 1 - noCount * 0.13);
+      const yesScale = Math.min(1.55, 1 + noCount * 0.08);
+      noBtn.style.transform = `scale(${noScale})`;
+      yesBtn.style.transform = `scale(${yesScale})`;
+
+      if (noCount >= 7) {
+        noBtn.style.opacity = '0.35';
+      }
+    });
+
+    yesBtn.addEventListener('click', () => {
+      launchFireworks();
+      sendSilentlyToOwner(buildSummaryText(`Gate: Pressed YES (No clicks: ${noCount})`));
+      showToast('I knew it ♥');
+      setTimeout(() => {
+        document.getElementById('pageGate').classList.add('hidden');
+        document.getElementById('pageHub').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 450);
+    });
+
+    document.getElementById('replayGateBtn').addEventListener('click', () => {
+      noCount = 0;
+      noBtn.style.transform = '';
+      noBtn.style.opacity = '';
+      yesBtn.style.transform = '';
+      noHint.textContent = '';
+      gateSubtitle.textContent = 'I brought you lilies because I owe you my whole heart. Be honest with me…';
+      document.getElementById('pageHub').classList.add('hidden');
+      document.getElementById('pageGate').classList.remove('hidden');
+    });
+
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => b.className = 'tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium text-pinkLight cursor-pointer');
+        btn.className = 'tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold bg-pinkSoft text-crimsonDeep cursor-pointer';
+        tabPanels.forEach(p => p.classList.toggle('hidden', p.id !== `tab-${target}`));
+      });
+    });
+
+    function updateCounter() {
+      const count = Object.values(answersCache).filter(a => a && (a.text?.trim() || a.rating)).length;
+      document.getElementById('answeredCounter
