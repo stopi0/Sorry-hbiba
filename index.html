@@ -25,7 +25,7 @@
     .card {
       width: 100%;
       max-width: 440px;
-      background: rgba(59, 8, 20, 0.85);
+      background: rgba(59, 8, 20, 0.88);
       border: 1px solid rgba(255, 194, 209, 0.25);
       border-radius: 28px;
       padding: 28px 22px;
@@ -52,8 +52,8 @@
       margin: 0 0 18px;
     }
     .bear-box {
-      width: 190px;
-      height: 190px;
+      width: 196px;
+      height: 196px;
       margin: 0 auto 14px;
     }
     @keyframes breath {
@@ -102,7 +102,7 @@
       display: none;
       max-width: 720px;
       margin: 0 auto;
-      padding: 20px 16px 60px;
+      padding: 20px 16px 64px;
     }
     .topbar {
       display: flex;
@@ -138,16 +138,17 @@
     .panel { display: none; }
     .panel.active { display: block; }
     .letter {
-      background: rgba(59, 8, 20, 0.82);
+      background: rgba(59, 8, 20, 0.85);
       border: 1px solid rgba(255,194,209,0.22);
       border-radius: 24px;
       padding: 24px;
       font-family: Georgia, serif;
       font-size: 16px;
-      line-height: 1.75;
+      line-height: 1.78;
+      margin-bottom: 16px;
     }
     .q-card {
-      background: rgba(59, 8, 20, 0.82);
+      background: rgba(59, 8, 20, 0.85);
       border: 1px solid rgba(255,194,209,0.22);
       border-radius: 20px;
       padding: 18px;
@@ -171,13 +172,59 @@
     }
     .rate.active { background: #ff8fab; color: #1a050a; }
     .save-btn {
-      margin-top: 10px; padding: 9px 14px; font-size: 12px;
+      margin-top: 10px; padding: 10px 16px; font-size: 13px;
       background: #ff8fab; color: #1a050a;
     }
     .toast {
       position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
       background: #ff8fab; color: #1a050a; font-weight: 700; font-size: 13px;
       padding: 10px 16px; border-radius: 999px; display: none; z-index: 99;
+    }
+    /* Romantic Game 1: Memory Cards */
+    .mem-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .mem-card {
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      background: #2a0610;
+      border: 1px solid rgba(255,194,209,0.3);
+      color: #ffc2d1;
+      font-size: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mem-card.open, .mem-card.matched {
+      background: linear-gradient(135deg, #ff8fab, #ffc2d1);
+      color: #1a050a;
+    }
+    /* Romantic Game 2: Hold to Fill Heart */
+    .meter-wrap {
+      width: 100%;
+      height: 16px;
+      border-radius: 999px;
+      background: #1a050a;
+      border: 1px solid rgba(255,194,209,0.28);
+      overflow: hidden;
+      margin: 14px 0;
+    }
+    .meter-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff6b9d, #ffc2d1);
+      transition: width 0.08s linear;
+    }
+    .hold-btn {
+      width: 100%;
+      padding: 15px;
+      font-size: 15px;
+      background: linear-gradient(90deg, #ff8fab, #ffc2d1);
+      color: #1a050a;
+      user-select: none;
     }
   </style>
 </head>
@@ -226,16 +273,13 @@
         <p class="eyebrow" style="margin:0">From My Heart</p>
         <h2 style="margin:0">I’m So Sorry, Ikram</h2>
       </div>
-      <div style="display:flex;gap:8px">
-        <button class="small-btn" type="button" onclick="toggleSound()" id="sndBtn">🔊 Sound</button>
-        <button class="small-btn" type="button" onclick="replayGate()">Replay</button>
-      </div>
+      <button class="small-btn" type="button" onclick="replayGate()">Replay</button>
     </div>
 
     <div class="tabs">
       <button class="tab active" type="button" onclick="switchTab('apology', this)">Apology</button>
       <button class="tab" type="button" onclick="switchTab('questions', this)">20 Questions</button>
-      <button class="tab" type="button" onclick="switchTab('games', this)">Games</button>
+      <button class="tab" type="button" onclick="switchTab('games', this)">Romantic Games</button>
     </div>
 
     <section id="panel-apology" class="panel active">
@@ -253,10 +297,29 @@
 
     <section id="panel-games" class="panel">
       <div class="letter" style="text-align:center">
-        <h3>Spin the Makeup Date</h3>
-        <p class="sub">Tap to pick how I spoil you tonight.</p>
-        <button class="save-btn" style="font-size:15px;padding:12px 22px" type="button" onclick="spinDate()">Spin ♥</button>
-        <p id="dateOut" style="margin-top:16px;color:#ff8fab;font-weight:700"></p>
+        <p class="eyebrow">Game 1</p>
+        <h3>Love Memory Match</h3>
+        <p class="sub">Match all 4 romantic pairs to unlock a soft confession for us.</p>
+        <div id="memGrid" class="mem-grid"></div>
+        <p id="memMsg" style="margin-top:14px;color:#ff8fab;font-weight:700;min-height:22px"></p>
+        <button class="save-btn" type="button" onclick="initMemory()">Shuffle Again</button>
+      </div>
+
+      <div class="letter" style="text-align:center">
+        <p class="eyebrow">Game 2</p>
+        <h3>Hold to Fill My Heart</h3>
+        <p class="sub">Press and hold the button until my heart reaches 100%.</p>
+        <div class="meter-wrap"><div id="heartBar" class="meter-bar"></div></div>
+        <p id="heartPct" style="margin:0 0 12px;font-weight:700;color:#ffc2d1">0%</p>
+        <button
+          class="hold-btn"
+          type="button"
+          onpointerdown="startHold()"
+          onpointerup="stopHold()"
+          onpointerleave="stopHold()"
+          onpointercancel="stopHold()"
+        >Hold For My Kiss ♥</button>
+        <p id="heartSecret" style="margin-top:14px;color:#ff8fab;font-weight:700;min-height:22px"></p>
       </div>
     </section>
   </main>
@@ -293,15 +356,8 @@
       'How badly do you want me next to you right now (1–5)?',
       'Write anything you want me to read before sleeping.'
     ];
-    const DATES = [
-      'Candlelit dinner + fresh lilies + slow dancing at home.',
-      'Movie marathon under one blanket with zero phones.',
-      'Late-night drive with our playlist + hot chocolate.',
-      'Full massage night + your favorite food.'
-    ];
 
     let noCount = 0;
-    let soundOn = true;
     const answers = {};
 
     function toast(msg) {
@@ -310,22 +366,6 @@
       el.style.display = 'block';
       clearTimeout(toast._t);
       toast._t = setTimeout(() => { el.style.display = 'none'; }, 2200);
-    }
-
-    function beep(freq, dur) {
-      if (!soundOn) return;
-      try {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        const ctx = beep._ctx || (beep._ctx = new AC());
-        if (ctx.state === 'suspended') ctx.resume();
-        const o = ctx.createOscillator();
-        const g = ctx.createGain();
-        o.frequency.value = freq;
-        g.gain.value = 0.06;
-        o.connect(g); g.connect(ctx.destination);
-        o.start();
-        o.stop(ctx.currentTime + dur);
-      } catch (e) {}
     }
 
     function sendMail(text) {
@@ -345,7 +385,6 @@
     }
 
     function handleNo() {
-      beep(280, 0.14);
       noCount++;
       const noBtn = document.getElementById('noBtn');
       const yesBtn = document.getElementById('yesBtn');
@@ -357,8 +396,6 @@
     }
 
     function handleYes() {
-      beep(660, 0.16);
-      setTimeout(() => beep(880, 0.22), 110);
       sendMail('Gate: Pressed YES (No clicks: ' + noCount + ')');
       toast('I knew it ♥');
       document.getElementById('pageGate').style.display = 'none';
@@ -375,24 +412,11 @@
       document.getElementById('pageGate').style.display = 'flex';
     }
 
-    function toggleSound() {
-      soundOn = !soundOn;
-      document.getElementById('sndBtn').textContent = soundOn ? '🔊 Sound' : '🔇 Muted';
-    }
-
     function switchTab(name, btn) {
-      beep(560, 0.08);
       document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       document.getElementById('panel-' + name).classList.add('active');
-    }
-
-    function spinDate() {
-      beep(740, 0.14);
-      const pick = DATES[Math.floor(Math.random() * DATES.length)];
-      document.getElementById('dateOut').textContent = pick;
-      sendMail('Wheel Date: ' + pick);
     }
 
     function buildQuestions() {
@@ -415,21 +439,101 @@
     }
 
     function setRate(key, n, btn) {
-      beep(620, 0.08);
       answers[key].rate = n;
       btn.parentElement.querySelectorAll('.rate').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
     }
 
     function saveQ(key, num) {
-      beep(800, 0.12);
       const txt = document.getElementById('t_' + key).value.trim();
       answers[key].text = txt;
       toast('Saved Question ' + num + ' ♥');
       sendMail('Q' + num + ' (' + answers[key].rate + '/5): ' + txt);
     }
 
+    // Game 1: Memory Match
+    const SYMBOLS = ['♥', '❀', '💋', '🌙'];
+    let memCards = [];
+    let flipped = [];
+    let matchedCount = 0;
+
+    function initMemory() {
+      const deck = [...SYMBOLS, ...SYMBOLS].sort(() => Math.random() - 0.5);
+      const grid = document.getElementById('memGrid');
+      document.getElementById('memMsg').textContent = '';
+      grid.innerHTML = '';
+      flipped = [];
+      matchedCount = 0;
+      memCards = deck.map((sym, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mem-card';
+        btn.textContent = '✦';
+        btn.onclick = () => flipCard(idx, sym, btn);
+        grid.appendChild(btn);
+        return { sym, btn, matched: false };
+      });
+    }
+
+    function flipCard(idx, sym, btn) {
+      const item = memCards[idx];
+      if (!item || item.matched || flipped.length === 2 || flipped.some(f => f.idx === idx)) return;
+      btn.classList.add('open');
+      btn.textContent = sym;
+      flipped.push({ idx, sym, btn });
+
+      if (flipped.length === 2) {
+        const [a, b] = flipped;
+        if (a.sym === b.sym) {
+          a.btn.classList.add('matched');
+          b.btn.classList.add('matched');
+          memCards[a.idx].matched = true;
+          memCards[b.idx].matched = true;
+          matchedCount += 2;
+          flipped = [];
+          if (matchedCount === memCards.length) {
+            document.getElementById('memMsg').textContent = 'Unlocked: Every kiss tonight is yours, Ikram ♥';
+            sendMail('Game 1: Completed Love Memory Match');
+          }
+        } else {
+          setTimeout(() => {
+            a.btn.classList.remove('open');
+            b.btn.classList.remove('open');
+            a.btn.textContent = '✦';
+            b.btn.textContent = '✦';
+            flipped = [];
+          }, 650);
+        }
+      }
+    }
+
+    // Game 2: Hold to Fill Heart
+    let pct = 0;
+    let holdTimer = null;
+    let heartSent = false;
+
+    function startHold() {
+      clearInterval(holdTimer);
+      holdTimer = setInterval(() => {
+        if (pct >= 100) return;
+        pct = Math.min(100, pct + 4);
+        document.getElementById('heartBar').style.width = pct + '%';
+        document.getElementById('heartPct').textContent = pct + '%';
+        if (pct === 100 && !heartSent) {
+          heartSent = true;
+          clearInterval(holdTimer);
+          document.getElementById('heartSecret').textContent = '100% yours: Come close, let me make it up to you slowly ♥';
+          sendMail('Game 2: Filled Heart to 100%');
+        }
+      }, 80);
+    }
+
+    function stopHold() {
+      clearInterval(holdTimer);
+    }
+
     buildQuestions();
+    initMemory();
   </script>
 </body>
 </html>
