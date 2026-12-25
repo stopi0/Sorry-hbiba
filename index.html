@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I'm So Sorry, My Love</title>
+  <style>
+    :root {
+      --bg-dark: #140308;
+      --bg-mid: #2c0813;
+      --card: rgba(42, 9, 20, 0.92);
+      --card-soft: rgba(74, 15, 34, 0.72);
+      --pink: #ffa6c1;
+      --pink-hot: #ff5c93;
+      --rose: #c93b6b;
+      --cream: #fff5f8;
+      --muted: #dfb0bf;
+      --border: rgba(255, 166, 193, 0.24);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at 20% 0%, rgba(255, 92, 147, 0.22), transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(168, 25, 68, 0.35), transparent 50%),
+        linear-gradient(180deg, var(--bg-mid) 0%, var(--bg-dark) 100%);
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px 56px;
+      overflow-x: hidden;
+    }
+
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .petal {
+      position: absolute;
+      top: -40px;
+      border-radius: 100% 0 100% 0;
+      background: linear-gradient(135deg, rgba(255, 166, 193, 0.55), rgba(201, 59, 107, 0.2));
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-40px) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.7; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 540px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 28px 20px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.72rem;
+      color: var(--pink);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; }
+
+    .gate-title {
+      font-size: 2.25rem;
+      text-align: center;
+      margin-bottom: 14px;
+      text-shadow: 0 6px 24px rgba(255, 92, 147, 0.35);
+    }
+
+    .bear-stage {
+      width: 190px;
+      height: 190px;
+      margin: 8px auto 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 166, 193, 0.22), rgba(20, 3, 8, 0.55));
+      border: 1px solid rgba(255, 166, 193, 0.28);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 40px rgba(255, 92, 147, 0.2);
+      animation: floatBear 3.4s ease-in-out infinite;
+    }
+
+    @keyframes floatBear {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .gate-copy {
+      text-align: center;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.98rem;
+      margin-bottom: 16px;
+    }
+
+    .nostalgia {
+      min-height: 36px;
+      text-align: center;
+      color: var(--pink);
+      font-style: italic;
+      font-size: 0.94rem;
+      line-height: 1.4;
+      margin-bottom: 16px;
+      padding: 0 8px;
+    }
+
+    .gate-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      font-weight: 600;
+      touch-action: manipulation;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-yes {
+      width: 100%;
+      padding: 17px 22px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #ffd1e0, var(--pink-hot));
+      color: #24040e;
+      font-size: 1.15rem;
+      box-shadow: 0 12px 32px rgba(255, 92, 147, 0.42);
+      transform-origin: center;
+    }
+
+    .btn-no {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      font-size: 0.98rem;
+      transform-origin: center;
+    }
+
+    .hub-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .hub-title { font-size: 1.9rem; line-height: 1.1; }
+
+    .btn-ghost {
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--card-soft);
+      color: var(--pink);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 6px;
+      border-radius: 18px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 11px 8px;
+      border-radius: 13px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #ffc4d8, var(--pink-hot));
+      color: #24040e;
+    }
+
+    .letter-panel {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+    }
+
+    .letter-panel p {
+      line-height: 1.78;
+      margin-bottom: 14px;
+      font-size: 0.99rem;
+      color: var(--cream);
+    }
+
+    .letter-panel p:last-child { margin-bottom: 0; }
+
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      color: var(--pink);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+
+    .q-card {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 17px;
+      margin-bottom: 14px;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      color: var(--pink);
+      margin-bottom: 7px;
+    }
+
+    .q-prompt {
+      font-family: Georgia, serif;
+      font-size: 1.16rem;
+      line-height: 1.38;
+      margin-bottom: 12px;
+    }
+
+    .hearts { display: flex; gap: 8px; margin-bottom: 12px; }
+
+    .heart-btn {
+      width: 39px;
+      height: 39px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .heart-btn.active {
+      background: linear-gradient(135deg, #ff9ebb, var(--pink-hot));
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(255, 92, 147, 0.35);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 84px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--cream);
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      resize: vertical;
+      margin-bottom: 10px;
+    }
+
+    .btn-save {
+      padding: 11px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ffc4d8, var(--pink-hot));
+      color: #24040e;
+      font-size: 0.92rem;
+    }
+
+    .game-card {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .game-card p { color: var(--muted); margin: 8px 0 14px; line-height: 1.5; }
+
+    .meter-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff9ebb, var(--pink-hot));
+      transition: width 0.3s ease;
+    }
+
+    #fireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 50;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" id="ambientPetals" aria-hidden="true"></div>
+  <canvas id="fireworksCanvas"></canvas>
+
+  <main class="shell">
+    <section id="pageGate" class="card">
+      <div class
