@@ -469,3 +469,124 @@
           }
         }
         if (aLeft === 0 && aHits < 6 && aArrows.length ===
+          0) {
+            document.getElementById('arrowStatus').textContent = 'Out of arrows — tap Restart Shot.';
+          }
+          aRaf = requestAnimationFrame(tick);
+        }
+        tick();
+      }
+
+      aCanvas.addEventListener('click', function (e) {
+        if (aLeft <= 0 || aHits >= 6) return;
+        const rect = aCanvas.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * aCanvas.width;
+        aArrows.push({ x, y: aCanvas.height - 24, vy: -8.5 });
+        aLeft--;
+        document.getElementById('arrowLeft').textContent = String(aLeft);
+      });
+
+      document.getElementById('resetArrowBtn').addEventListener('click', function () {
+        aHits = 0; aLeft = 12; aArrows = [];
+        document.getElementById('arrowHits').textContent = '0';
+        document.getElementById('arrowLeft').textContent = '12';
+        document.getElementById('arrowStatus').textContent = '';
+        initArrowLoop();
+      });
+
+      function drawTD(type) {
+        const pool = type === 'TRUTH' ? TRUTHS : DARES;
+        const line = pool[Math.floor(Math.random() * pool.length)];
+        currentTD = type + ': ' + line;
+        document.getElementById('tdTag').textContent = type;
+        document.getElementById('tdText').textContent = line;
+      }
+
+      document.getElementById('drawTruthBtn').addEventListener('click', () => drawTD('TRUTH'));
+      document.getElementById('drawDareBtn').addEventListener('click', () => drawTD('DARE'));
+      document.getElementById('sendTdBtn').addEventListener('click', function () {
+        if (!currentTD) return toast('Draw a card first');
+        sendMail('Game 2 (' + currentTD + ')');
+        toast('Sent to me ♥');
+      });
+
+      const dCanvas = document.getElementById('dashCanvas');
+      const dCtx = dCanvas.getContext('2d');
+      let dBasketX = 160, dItems = [], dScore = 0, dTimer = null, dRaf = null, dActive = false;
+
+      function drawDashIdle() {
+        dCanvas.width = dCanvas.clientWidth || 360;
+        dCanvas.height = 240;
+        dBasketX = dCanvas.width / 2;
+        dCtx.clearRect(0, 0, dCanvas.width, dCanvas.height);
+        dCtx.fillStyle = '#ff8fab';
+        dCtx.fillRect(dBasketX - 36, dCanvas.height - 26, 72, 14);
+      }
+
+      document.getElementById('startDashBtn').addEventListener('click', function () {
+        drawDashIdle();
+        dItems = []; dScore = 0; dActive = true;
+        let left = 20;
+        document.getElementById('dashScore').textContent = '0';
+        document.getElementById('dashTime').textContent = '20';
+        document.getElementById('dashMsg').textContent = '';
+        clearInterval(dTimer); cancelAnimationFrame(dRaf);
+
+        dTimer = setInterval(() => {
+          left--;
+          document.getElementById('dashTime').textContent = String(left);
+          if (left <= 0) {
+            dActive = false;
+            clearInterval(dTimer); cancelAnimationFrame(dRaf);
+            document.getElementById('dashMsg').textContent = 'Final score: ' + dScore + ' ♥';
+            sendMail('Game 3: Lily Basket Dash score ' + dScore);
+          }
+        }, 1000);
+
+        function loop() {
+          if (!dActive) return;
+          dCtx.clearRect(0, 0, dCanvas.width, dCanvas.height);
+          if (Math.random() < 0.08) {
+            const r = Math.random();
+            dItems.push({
+              x: 24 + Math.random() * (dCanvas.width - 48),
+              y: -14,
+              vy: 2.3 + Math.random() * 2,
+              kind: r < 0.22 ? 'thorn' : (r < 0.6 ? 'heart' : 'lily')
+            });
+          }
+          for (let i = dItems.length - 1; i >= 0; i--) {
+            const it = dItems[i];
+            it.y += it.vy;
+            dCtx.font = '24px sans-serif';
+            dCtx.textAlign = 'center';
+            dCtx.fillStyle = it.kind === 'thorn' ? '#ff4d6d' : '#ffe5ec';
+            dCtx.fillText(it.kind === 'thorn' ? '✕' : (it.kind === 'heart' ? '♥' : '❀'), it.x, it.y);
+
+            if (it.y > dCanvas.height - 34 && Math.abs(it.x - dBasketX) < 42) {
+              dScore += it.kind === 'thorn' ? -2 : 2;
+              document.getElementById('dashScore').textContent = String(dScore);
+              dItems.splice(i, 1);
+            } else if (it.y > dCanvas.height + 20) {
+              dItems.splice(i, 1);
+            }
+          }
+          dCtx.fillStyle = '#ff8fab';
+          dCtx.fillRect(dBasketX - 36, dCanvas.height - 26, 72, 14);
+          dRaf = requestAnimationFrame(loop);
+        }
+        loop();
+      });
+
+      function moveBasket(e) {
+        const rect = dCanvas.getBoundingClientRect();
+        dBasketX = ((e.clientX - rect.left) / rect.width) * dCanvas.width;
+      }
+      dCanvas.addEventListener('pointermove', moveBasket);
+      dCanvas.addEventListener('pointerdown', moveBasket);
+
+      buildQuestions();
+    })();
+  </script>
+</body>
+</html>
