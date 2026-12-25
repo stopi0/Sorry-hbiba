@@ -25,12 +25,12 @@
     .card {
       width: 100%;
       max-width: 440px;
-      background: rgba(59, 8, 20, 0.88);
+      background: rgba(59, 8, 20, 0.9);
       border: 1px solid rgba(255, 194, 209, 0.25);
       border-radius: 28px;
       padding: 28px 22px;
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
     }
     .eyebrow {
       font-size: 11px;
@@ -49,25 +49,15 @@
       font-size: 14px;
       color: #ffc2d1;
       line-height: 1.55;
-      margin: 0 0 18px;
+      margin: 0 0 16px;
     }
-    .bear-box {
-      width: 196px;
-      height: 196px;
-      margin: 0 auto 14px;
-    }
+    .bear-box { width: 196px; height: 196px; margin: 0 auto 14px; }
     @keyframes breath {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-6px); }
     }
     .bear-anim { animation: breath 3.2s ease-in-out infinite; transform-origin: center bottom; }
-    .btns {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      align-items: center;
-      margin-top: 8px;
-    }
+    .btns { display: flex; flex-direction: column; gap: 12px; align-items: center; margin-top: 8px; }
     button {
       border: 0;
       border-radius: 16px;
@@ -91,79 +81,40 @@
       color: #ffc2d1;
       border: 1px solid rgba(255, 194, 209, 0.35);
     }
-    #noHint {
-      min-height: 24px;
-      font-size: 13px;
-      font-style: italic;
-      color: #ff8fab;
-      margin: 12px 0 0;
-    }
-    .hub {
-      display: none;
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 20px 16px 64px;
-    }
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
+    #noHint { min-height: 24px; font-size: 13px; font-style: italic; color: #ff8fab; margin: 12px 0 0; }
+    .hub { display: none; max-width: 740px; margin: 0 auto; padding: 20px 16px 68px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
     .small-btn {
-      padding: 9px 12px;
-      font-size: 12px;
-      background: #3b0814;
-      color: #ffe5ec;
-      border: 1px solid rgba(255,194,209,0.25);
+      padding: 9px 12px; font-size: 12px;
+      background: #3b0814; color: #ffe5ec; border: 1px solid rgba(255,194,209,0.25);
     }
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 18px;
-    }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
     .tab {
-      padding: 11px 8px;
-      font-size: 13px;
-      background: #2a0610;
-      color: #ffc2d1;
-      border: 1px solid rgba(255,194,209,0.2);
+      padding: 11px 8px; font-size: 13px;
+      background: #2a0610; color: #ffc2d1; border: 1px solid rgba(255,194,209,0.2);
     }
-    .tab.active {
-      background: #ff8fab;
-      color: #1a050a;
-    }
+    .tab.active { background: #ff8fab; color: #1a050a; }
     .panel { display: none; }
     .panel.active { display: block; }
-    .letter {
-      background: rgba(59, 8, 20, 0.85);
+    .box {
+      background: rgba(59, 8, 20, 0.86);
       border: 1px solid rgba(255,194,209,0.22);
       border-radius: 24px;
-      padding: 24px;
-      font-family: Georgia, serif;
-      font-size: 16px;
-      line-height: 1.78;
+      padding: 22px;
       margin-bottom: 16px;
     }
+    .letter { font-family: Georgia, serif; font-size: 16px; line-height: 1.78; }
     .q-card {
-      background: rgba(59, 8, 20, 0.85);
+      background: rgba(59, 8, 20, 0.86);
       border: 1px solid rgba(255,194,209,0.22);
       border-radius: 20px;
       padding: 18px;
       margin-bottom: 12px;
     }
     textarea {
-      width: 100%;
-      margin-top: 10px;
-      border-radius: 12px;
+      width: 100%; margin-top: 10px; border-radius: 12px;
       border: 1px solid rgba(255,194,209,0.25);
-      background: #1a050a;
-      color: #ffe5ec;
-      padding: 10px 12px;
-      font-size: 14px;
-      font-family: inherit;
+      background: #1a050a; color: #ffe5ec; padding: 10px 12px; font-size: 14px; font-family: inherit;
     }
     .rates { display: flex; gap: 6px; margin-top: 8px; }
     .rate {
@@ -171,60 +122,29 @@
       background: #1a050a; color: #ffc2d1; border: 1px solid rgba(255,194,209,0.25);
     }
     .rate.active { background: #ff8fab; color: #1a050a; }
-    .save-btn {
+    .btn-pink {
       margin-top: 10px; padding: 10px 16px; font-size: 13px;
-      background: #ff8fab; color: #1a050a;
+      background: linear-gradient(90deg, #ff8fab, #ffc2d1); color: #1a050a;
+    }
+    .btn-dark {
+      margin-top: 10px; padding: 10px 16px; font-size: 13px;
+      background: #22040b; color: #ffc2d1; border: 1px solid rgba(255,194,209,0.28);
+    }
+    .game-canvas {
+      width: 100%; height: 240px; border-radius: 18px;
+      background: #140308; border: 1px solid rgba(255,194,209,0.25);
+      display: block; touch-action: none;
+    }
+    .hud { display: flex; justify-content: space-between; font-size: 13px; color: #ffc2d1; margin-bottom: 10px; font-weight: 700; }
+    .truth-card {
+      background: #1c050c; border: 1px solid rgba(255,143,171,0.35);
+      border-radius: 18px; padding: 18px; min-height: 112px;
+      display: flex; flex-direction: column; justify-content: center; gap: 6px;
     }
     .toast {
       position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
       background: #ff8fab; color: #1a050a; font-weight: 700; font-size: 13px;
       padding: 10px 16px; border-radius: 999px; display: none; z-index: 99;
-    }
-    /* Romantic Game 1: Memory Cards */
-    .mem-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-top: 14px;
-    }
-    .mem-card {
-      aspect-ratio: 1 / 1;
-      border-radius: 16px;
-      background: #2a0610;
-      border: 1px solid rgba(255,194,209,0.3);
-      color: #ffc2d1;
-      font-size: 26px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .mem-card.open, .mem-card.matched {
-      background: linear-gradient(135deg, #ff8fab, #ffc2d1);
-      color: #1a050a;
-    }
-    /* Romantic Game 2: Hold to Fill Heart */
-    .meter-wrap {
-      width: 100%;
-      height: 16px;
-      border-radius: 999px;
-      background: #1a050a;
-      border: 1px solid rgba(255,194,209,0.28);
-      overflow: hidden;
-      margin: 14px 0;
-    }
-    .meter-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #ff6b9d, #ffc2d1);
-      transition: width 0.08s linear;
-    }
-    .hold-btn {
-      width: 100%;
-      padding: 15px;
-      font-size: 15px;
-      background: linear-gradient(90deg, #ff8fab, #ffc2d1);
-      color: #1a050a;
-      user-select: none;
     }
   </style>
 </head>
@@ -279,11 +199,11 @@
     <div class="tabs">
       <button class="tab active" type="button" onclick="switchTab('apology', this)">Apology</button>
       <button class="tab" type="button" onclick="switchTab('questions', this)">20 Questions</button>
-      <button class="tab" type="button" onclick="switchTab('games', this)">Romantic Games</button>
+      <button class="tab" type="button" onclick="switchTab('games', this)">Games</button>
     </div>
 
     <section id="panel-apology" class="panel active">
-      <div class="letter">
+      <div class="box letter">
         <p><em>My dearest Ikram,</em></p>
         <p>I’m sitting here with so much regret in my chest, wishing I could rewind the clock and take back every word or moment that made your eyes heavy. You mean more to me than I ever know how to put into words, and knowing that I was the reason you felt hurt, unheard, or disappointed breaks my heart completely. You have always given me warmth, patience, and softness, and I hate myself for ever giving you anything less than the gentle, steady love you deserve.</p>
         <p>This isn’t just a quick “sorry” to make the silence go away—it’s me owning my mistakes with my whole heart. I want to listen better, hold you closer, and prove through my actions every single day that your trust is safe with me. Please take your time with me, and whenever your heart is ready, let me make it up to you.</p>
@@ -296,30 +216,48 @@
     </section>
 
     <section id="panel-games" class="panel">
-      <div class="letter" style="text-align:center">
+      <!-- Game 1: Cupid Arrow Aim -->
+      <div class="box" style="text-align:center">
         <p class="eyebrow">Game 1</p>
-        <h3>Love Memory Match</h3>
-        <p class="sub">Match all 4 romantic pairs to unlock a soft confession for us.</p>
-        <div id="memGrid" class="mem-grid"></div>
-        <p id="memMsg" style="margin-top:14px;color:#ff8fab;font-weight:700;min-height:22px"></p>
-        <button class="save-btn" type="button" onclick="initMemory()">Shuffle Again</button>
+        <h3>Cupid Heart Shot</h3>
+        <p class="sub">Tap the canvas to shoot arrows at the moving hearts. 6 hits unlocks a late-night confession.</p>
+        <div class="hud">
+          <span>Hits: <b id="arrowHits">0</b>/6</span>
+          <span>Arrows Left: <b id="arrowLeft">12</b></span>
+        </div>
+        <canvas id="arrowCanvas" class="game-canvas" onclick="shootArrow(event)"></canvas>
+        <p id="arrowStatus" style="color:#ff8fab;font-weight:700;min-height:22px;margin:10px 0 0"></p>
+        <button class="btn-dark" type="button" onclick="resetArrowGame()">Restart Shot</button>
       </div>
 
-      <div class="letter" style="text-align:center">
+      <!-- Game 2: Midnight Truth or Dare -->
+      <div class="box" style="text-align:center">
         <p class="eyebrow">Game 2</p>
-        <h3>Hold to Fill My Heart</h3>
-        <p class="sub">Press and hold the button until my heart reaches 100%.</p>
-        <div class="meter-wrap"><div id="heartBar" class="meter-bar"></div></div>
-        <p id="heartPct" style="margin:0 0 12px;font-weight:700;color:#ffc2d1">0%</p>
-        <button
-          class="hold-btn"
-          type="button"
-          onpointerdown="startHold()"
-          onpointerup="stopHold()"
-          onpointerleave="stopHold()"
-          onpointercancel="stopHold()"
-        >Hold For My Kiss ♥</button>
-        <p id="heartSecret" style="margin-top:14px;color:#ff8fab;font-weight:700;min-height:22px"></p>
+        <h3>Midnight Truth or Dare</h3>
+        <p class="sub">Draw a spicy or romantic card and send your pick to me.</p>
+        <div class="truth-card">
+          <div id="tdTag" class="eyebrow" style="margin:0">Tap below</div>
+          <div id="tdText" style="font-family:Georgia,serif;font-size:17px">Ready for a card?</div>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <button class="btn-pink" type="button" onclick="drawTD('TRUTH')">Draw Truth</button>
+          <button class="btn-pink" type="button" onclick="drawTD('DARE')">Draw Dare</button>
+          <button class="btn-dark" type="button" onclick="sendTD()">Send Pick ♥</button>
+        </div>
+      </div>
+
+      <!-- Game 3: Lily Catch Dash -->
+      <div class="box" style="text-align:center">
+        <p class="eyebrow">Game 3</p>
+        <h3>Lily Basket Dash</h3>
+        <p class="sub">Drag or tap left/right to catch ♥ and ❀, dodge ✕ thorns.</p>
+        <div class="hud">
+          <span>Score: <b id="dashScore">0</b></span>
+          <span>Time: <b id="dashTime">20</b>s</span>
+        </div>
+        <canvas id="dashCanvas" class="game-canvas"></canvas>
+        <p id="dashMsg" style="color:#ff8fab;font-weight:700;min-height:22px;margin:10px 0 0"></p>
+        <button class="btn-pink" type="button" onclick="startDashGame()">Start Dash</button>
       </div>
     </section>
   </main>
@@ -356,9 +294,20 @@
       'How badly do you want me next to you right now (1–5)?',
       'Write anything you want me to read before sleeping.'
     ];
+    const TRUTHS = [
+      'What’s the boldest thing you’ve thought about doing with me in the car?',
+      'Which part of my body do you love tracing with your fingers?',
+      'When you’re mad at me, how close do I have to get before you cave?'
+    ];
+    const DARES = [
+      'Send a 3-word voice note saying what you want me to do when we meet.',
+      'Pick a song right now that we have to slow-dance to in the dark.',
+      'Tell me one rule I have to obey for the first hour of our date.'
+    ];
 
     let noCount = 0;
     const answers = {};
+    let currentTD = '';
 
     function toast(msg) {
       const el = document.getElementById('toast');
@@ -400,6 +349,8 @@
       toast('I knew it ♥');
       document.getElementById('pageGate').style.display = 'none';
       document.getElementById('pageHub').style.display = 'block';
+      initArrowLoop();
+      drawDashIdle();
     }
 
     function replayGate() {
@@ -417,6 +368,10 @@
       btn.classList.add('active');
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       document.getElementById('panel-' + name).classList.add('active');
+      if (name === 'games') {
+        initArrowLoop();
+        drawDashIdle();
+      }
     }
 
     function buildQuestions() {
@@ -433,7 +388,7 @@
             '<button type="button" class="rate" onclick="setRate(\'' + key + '\',' + n + ',this)">' + n + '</button>'
           ).join('') + '</div>' +
           '<textarea id="t_' + key + '" rows="2" placeholder="Write your honest answer..."></textarea>' +
-          '<button type="button" class="save-btn" onclick="saveQ(\'' + key + '\',' + (i + 1) + ')">Save Answer</button>';
+          '<button type="button" class="btn-pink" onclick="saveQ(\'' + key + '\',' + (i + 1) + ')">Save Answer</button>';
         box.appendChild(div);
       });
     }
@@ -451,89 +406,66 @@
       sendMail('Q' + num + ' (' + answers[key].rate + '/5): ' + txt);
     }
 
-    // Game 1: Memory Match
-    const SYMBOLS = ['♥', '❀', '💋', '🌙'];
-    let memCards = [];
-    let flipped = [];
-    let matchedCount = 0;
+    // Game 1: Cupid Heart Shot
+    const aCanvas = document.getElementById('arrowCanvas');
+    const aCtx = aCanvas.getContext('2d');
+    let aHits = 0, aLeft = 12, aArrows = [], aTarget = { x: 160, y: 60, vx: 2.3, r: 24 }, aRaf = null;
 
-    function initMemory() {
-      const deck = [...SYMBOLS, ...SYMBOLS].sort(() => Math.random() - 0.5);
-      const grid = document.getElementById('memGrid');
-      document.getElementById('memMsg').textContent = '';
-      grid.innerHTML = '';
-      flipped = [];
-      matchedCount = 0;
-      memCards = deck.map((sym, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'mem-card';
-        btn.textContent = '✦';
-        btn.onclick = () => flipCard(idx, sym, btn);
-        grid.appendChild(btn);
-        return { sym, btn, matched: false };
-      });
+    function resetArrowGame() {
+      aHits = 0; aLeft = 12; aArrows = [];
+      document.getElementById('arrowHits').textContent = '0';
+      document.getElementById('arrowLeft').textContent = '12';
+      document.getElementById('arrowStatus').textContent = '';
+      initArrowLoop();
     }
 
-    function flipCard(idx, sym, btn) {
-      const item = memCards[idx];
-      if (!item || item.matched || flipped.length === 2 || flipped.some(f => f.idx === idx)) return;
-      btn.classList.add('open');
-      btn.textContent = sym;
-      flipped.push({ idx, sym, btn });
+    function shootArrow(e) {
+      if (aLeft <= 0 || aHits >= 6) return;
+      const rect = aCanvas.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * aCanvas.width;
+      aArrows.push({ x, y: aCanvas.height - 24, vy: -8.5 });
+      aLeft--;
+      document.getElementById('arrowLeft').textContent = String(aLeft);
+    }
 
-      if (flipped.length === 2) {
-        const [a, b] = flipped;
-        if (a.sym === b.sym) {
-          a.btn.classList.add('matched');
-          b.btn.classList.add('matched');
-          memCards[a.idx].matched = true;
-          memCards[b.idx].matched = true;
-          matchedCount += 2;
-          flipped = [];
-          if (matchedCount === memCards.length) {
-            document.getElementById('memMsg').textContent = 'Unlocked: Every kiss tonight is yours, Ikram ♥';
-            sendMail('Game 1: Completed Love Memory Match');
+    function initArrowLoop() {
+      aCanvas.width = aCanvas.clientWidth || 360;
+      aCanvas.height = 240;
+      cancelAnimationFrame(aRaf);
+      function tick() {
+        aCtx.clearRect(0, 0, aCanvas.width, aCanvas.height);
+        aTarget.x += aTarget.vx;
+        if (aTarget.x < 35 || aTarget.x > aCanvas.width - 35) aTarget.vx *= -1;
+
+        aCtx.fillStyle = '#ff8fab';
+        aCtx.beginPath();
+        aCtx.arc(aTarget.x, aTarget.y, aTarget.r, 0, Math.PI * 2);
+        aCtx.fill();
+        aCtx.fillStyle = '#1a050a';
+        aCtx.font = 'bold 20px sans-serif';
+        aCtx.textAlign = 'center';
+        aCtx.fillText('♥', aTarget.x, aTarget.y + 7);
+
+        for (let i = aArrows.length - 1; i >= 0; i--) {
+          const ar = aArrows[i];
+          ar.y += ar.vy;
+          aCtx.strokeStyle = '#ffe5ec';
+          aCtx.lineWidth = 3;
+          aCtx.beginPath();
+          aCtx.moveTo(ar.x, ar.y + 18);
+          aCtx.lineTo(ar.x, ar.y);
+          aCtx.stroke();
+
+          if (Math.hypot(ar.x - aTarget.x, ar.y - aTarget.y) < aTarget.r + 10) {
+            aArrows.splice(i, 1);
+            aHits++;
+            document.getElementById('arrowHits').textContent = String(aHits);
+            if (aHits >= 6) {
+              document.getElementById('arrowStatus').textContent = 'Unlocked: I want you right next to me tonight ♥';
+              sendMail('Game 1: Unlocked Cupid Heart Shot');
+            }
+          } else if (ar.y < -20) {
+            aArrows.splice(i, 1);
           }
-        } else {
-          setTimeout(() => {
-            a.btn.classList.remove('open');
-            b.btn.classList.remove('open');
-            a.btn.textContent = '✦';
-            b.btn.textContent = '✦';
-            flipped = [];
-          }, 650);
         }
-      }
-    }
-
-    // Game 2: Hold to Fill Heart
-    let pct = 0;
-    let holdTimer = null;
-    let heartSent = false;
-
-    function startHold() {
-      clearInterval(holdTimer);
-      holdTimer = setInterval(() => {
-        if (pct >= 100) return;
-        pct = Math.min(100, pct + 4);
-        document.getElementById('heartBar').style.width = pct + '%';
-        document.getElementById('heartPct').textContent = pct + '%';
-        if (pct === 100 && !heartSent) {
-          heartSent = true;
-          clearInterval(holdTimer);
-          document.getElementById('heartSecret').textContent = '100% yours: Come close, let me make it up to you slowly ♥';
-          sendMail('Game 2: Filled Heart to 100%');
-        }
-      }, 80);
-    }
-
-    function stopHold() {
-      clearInterval(holdTimer);
-    }
-
-    buildQuestions();
-    initMemory();
-  </script>
-</body>
-</html>
+        if (aLeft === 0 && aHits < 6 && aArrows.length ===
