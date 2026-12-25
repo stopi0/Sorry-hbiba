@@ -92,6 +92,13 @@
     .wheel-container {
       transition: transform 3.8s cubic-bezier(0.16, 1, 0.3, 1);
     }
+
+    #noBtn {
+      transition: transform 0.14s ease-out, opacity 0.2s ease;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-pinkSoft/30 selection:text-pinkBlush">
@@ -175,11 +182,11 @@
         I brought you lilies because I owe you my whole heart. Be honest with me…
       </p>
 
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 min-h-[112px]">
+      <div id="gateArena" class="relative flex flex-col sm:flex-row items-center justify-center gap-3 min-h-[148px]">
         <button
           id="yesBtn"
           type="button"
-          class="yes-pulse w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-pinkSoft via-[#ff6b9d] to-pinkLight text-crimsonDeep font-bold text-base tracking-wide transition-all duration-300 active:scale-95 cursor-pointer"
+          class="yes-pulse w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-pinkSoft via-[#ff6b9d] to-pinkLight text-crimsonDeep font-bold text-base tracking-wide transition-all duration-300 active:scale-95 cursor-pointer z-10"
         >
           Yes, I do ♥
         </button>
@@ -187,13 +194,13 @@
         <button
           id="noBtn"
           type="button"
-          class="w-full sm:w-auto px-7 py-3 rounded-2xl bg-crimsonMid/80 border border-pinkLight/30 text-pinkLight font-medium text-sm transition-all duration-300 active:scale-95 cursor-pointer"
+          class="w-full sm:w-auto px-7 py-3 rounded-2xl bg-crimsonMid/80 border border-pinkLight/30 text-pinkLight font-medium text-sm cursor-pointer z-20"
         >
           No
         </button>
       </div>
 
-      <p id="noHint" class="text-xs text-pinkSoft/80 mt-3 min-h-[18px]"></p>
+      <p id="noHint" class="text-xs text-pinkSoft/80 mt-2 min-h-[18px]"></p>
     </div>
   </section>
 
@@ -215,7 +222,7 @@
           </button>
         </div>
 
-        <nav class="grid grid-cols-4 gap-1.5 bg-crimsonDeep/70 p-1 rounded-2xl border border-pinkLight/15" role="tablist">
+        <nav class="grid grid-cols-3 gap-1.5 bg-crimsonDeep/70 p-1 rounded-2xl border border-pinkLight/15" role="tablist">
           <button data-tab="apology" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold bg-pinkSoft text-crimsonDeep transition cursor-pointer">
             Apology
           </button>
@@ -224,9 +231,6 @@
           </button>
           <button data-tab="games" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium text-pinkLight hover:text-pinkBlush transition cursor-pointer">
             Games
-          </button>
-          <button data-tab="answers" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium text-pinkLight hover:text-pinkBlush transition cursor-pointer">
-            Her Answers
           </button>
         </nav>
       </div>
@@ -240,52 +244,17 @@
             <span class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-pinkSoft font-semibold">
               <span>❀</span> Official Apology Letter
             </span>
-            <button
-              id="toggleEditorBtn"
-              type="button"
-              class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-pinkSoft/15 border border-pinkSoft/40 text-pinkBlush hover:bg-pinkSoft/25 transition cursor-pointer"
-            >
-              Customize Letter
-            </button>
           </div>
 
           <div id="letterDisplay" class="space-y-4 font-serif text-base sm:text-lg leading-relaxed text-pinkBlush/95">
-            <p id="letterGreeting" class="italic text-pinkLight">My dearest Ikram,</p>
-            <p id="letterBody1">
+            <p class="italic text-pinkLight">My dearest Ikram,</p>
+            <p>
               I hate that my actions or words ever made your heart heavy. You deserve patience, tenderness, and someone who always listens with care—never someone who lets you down.
             </p>
-            <p id="letterBody2">
+            <p>
               These lilies are a promise that I’m taking accountability, not just saying words. Thank you for being my favorite person, my safe place, and the best part of every day.
             </p>
-            <p id="letterSignoff" class="pt-2 text-pinkSoft font-medium">Forever yours, with all my love.</p>
-          </div>
-
-          <div id="letterEditorDrawer" class="hidden mt-6 pt-6 border-t border-pinkLight/20 space-y-4">
-            <p class="text-xs uppercase tracking-[0.18em] text-pinkLight">Personalize Before Sending</p>
-            <div>
-              <label class="block text-xs text-pinkLight/80 mb-1">Greeting</label>
-              <input id="editGreeting" type="text" class="w-full rounded-xl bg-crimsonDeep/80 border border-pinkLight/25 px-3.5 py-2.5 text-sm text-pinkBlush focus:outline-none focus:border-pinkSoft" />
-            </div>
-            <div>
-              <label class="block text-xs text-pinkLight/80 mb-1">Main Apology Paragraph</label>
-              <textarea id="editBody1" rows="3" class="w-full rounded-xl bg-crimsonDeep/80 border border-pinkLight/25 px-3.5 py-2.5 text-sm text-pinkBlush focus:outline-none focus:border-pinkSoft"></textarea>
-            </div>
-            <div>
-              <label class="block text-xs text-pinkLight/80 mb-1">Promise Paragraph</label>
-              <textarea id="editBody2" rows="3" class="w-full rounded-xl bg-crimsonDeep/80 border border-pinkLight/25 px-3.5 py-2.5 text-sm text-pinkBlush focus:outline-none focus:border-pinkSoft"></textarea>
-            </div>
-            <div>
-              <label class="block text-xs text-pinkLight/80 mb-1">Sign-off</label>
-              <input id="editSignoff" type="text" class="w-full rounded-xl bg-crimsonDeep/80 border border-pinkLight/25 px-3.5 py-2.5 text-sm text-pinkBlush focus:outline-none focus:border-pinkSoft" />
-            </div>
-            <div class="flex flex-wrap gap-2.5">
-              <button id="saveLetterBtn" type="button" class="px-5 py-2.5 rounded-xl bg-pinkSoft text-crimsonDeep font-semibold text-sm cursor-pointer">
-                Save Letter
-              </button>
-              <button id="resetLetterBtn" type="button" class="px-4 py-2.5 rounded-xl bg-crimsonMid border border-pinkLight/25 text-pinkLight text-sm cursor-pointer">
-                Reset Default
-              </button>
-            </div>
+            <p class="pt-2 text-pinkSoft font-medium">Forever yours, with all my love.</p>
           </div>
         </article>
       </section>
@@ -295,7 +264,7 @@
         <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
             <h3 class="font-serif text-xl font-semibold text-pinkBlush">Questions For You</h3>
-            <p class="text-xs sm:text-sm text-pinkLight/85">Pick a mood rating, write your answer, and save it to your summary.</p>
+            <p class="text-xs sm:text-sm text-pinkLight/85">Answer honestly—your replies are saved.</p>
           </div>
           <span id="answeredCounter" class="inline-flex items-center self-start sm:self-center px-3 py-1.5 rounded-full text-xs font-semibold bg-pinkSoft/20 text-pinkBlush border border-pinkSoft/40">
             0 / 5 Saved
@@ -363,39 +332,11 @@
           <p id="wheelResult" class="text-sm sm:text-base font-medium text-pinkBlush min-h-[24px]"></p>
         </div>
       </section>
-
-      <!-- TAB 4: HER ANSWERS -->
-      <section id="tab-answers" class="tab-panel hidden space-y-4">
-        <div class="glass-card rounded-[2rem] p-6 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="font-serif text-2xl font-semibold text-pinkBlush">Ikram’s Answers Summary</h3>
-              <p class="text-xs sm:text-sm text-pinkLight/80">Saved locally on this device so you can copy or clear anytime.</p>
-            </div>
-            <div class="flex gap-2">
-              <button id="copyAnswersBtn" type="button" class="px-4 py-2 rounded-xl bg-pinkSoft text-crimsonDeep font-semibold text-xs sm:text-sm cursor-pointer">
-                Copy Summary
-              </button>
-              <button id="clearAnswersBtn" type="button" class="px-4 py-2 rounded-xl bg-crimsonMid border border-pinkLight/25 text-pinkLight text-xs sm:text-sm cursor-pointer">
-                Clear
-              </button>
-            </div>
-          </div>
-          <div id="answersSummaryList" class="space-y-3"></div>
-        </div>
-      </section>
     </div>
   </main>
 
   <script>
-    const STORAGE_KEY = 'ikram_apology_hub_v1';
-
-    const DEFAULT_LETTER = {
-      greeting: 'My dearest Ikram,',
-      body1: "I hate that my actions or words ever made your heart heavy. You deserve patience, tenderness, and someone who always listens with care—never someone who lets you down.",
-      body2: "These lilies are a promise that I’m taking accountability, not just saying words. Thank you for being my favorite person, my safe place, and the best part of every day.",
-      signoff: 'Forever yours, with all my love.'
-    };
+    const WEB3FORMS_ACCESS_KEY = 'f4854516-e237-44e2-b080-f72460497e4a';
 
     const QUESTIONS = [
       { id: 'q1', label: 'Question 1', text: 'What is one thing I can do right now to make you smile again?' },
@@ -417,30 +358,12 @@
       'That button is shy, try the pink one.',
       'Are you sure? The bear is squinting.',
       'Error 404: No not found in my heart.',
-      'Okay fine, I’ll keep trying until you press Yes.'
+      'Okay fine, press Yes ♥'
     ];
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return { letter: { ...DEFAULT_LETTER }, answers: {}, wheelResult: '' };
-        const parsed = JSON.parse(raw);
-        return {
-          letter: { ...DEFAULT_LETTER, ...(parsed.letter || {}) },
-          answers: parsed.answers || {},
-          wheelResult: parsed.wheelResult || ''
-        };
-      } catch {
-        return { letter: { ...DEFAULT_LETTER }, answers: {}, wheelResult: '' };
-      }
-    }
-
-    let state = loadState();
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch {}
-    }
+    const answersCache = {};
+    let latestWheelResult = '';
+    let lastSentHash = '';
 
     function showToast(msg) {
       const banner = document.getElementById('toastBanner');
@@ -448,11 +371,43 @@
       text.textContent = msg;
       banner.classList.remove('hidden');
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => banner.classList.add('hidden'), 2600);
+      showToast._t = setTimeout(() => banner.classList.add('hidden'), 2400);
     }
 
-    // Ambient floating hearts
+    function buildSummaryText(extraLine = '') {
+      const lines = QUESTIONS.map(q => {
+        const a = answersCache[q.id] || {};
+        return `${q.label} (${a.rating || '-'}/5): ${a.text || 'No answer'}`;
+      });
+      if (latestWheelResult) lines.push(`Wheel Date: ${latestWheelResult}`);
+      if (extraLine) lines.push(extraLine);
+      return lines.join('\n');
+    }
+
+    async function sendSilentlyToOwner(payloadSummary, force = false) {
+      if (!WEB3FORMS_ACCESS_KEY) return;
+      if (!force && payloadSummary === lastSentHash) return;
+      lastSentHash = payloadSummary;
+
+      const body = JSON.stringify({
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: 'Ikram Apology Hub — New Response',
+        from_name: 'Sorry-hbiba',
+        message: payloadSummary
+      });
+
+      try {
+        await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body,
+          keepalive: true
+        });
+      } catch {}
+    }
+
     setInterval(() => {
+      if (document.querySelectorAll('.ambient-heart').length > 18) return;
       const el = document.createElement('div');
       el.className = 'ambient-heart text-lg';
       el.textContent = Math.random() > 0.5 ? '♥' : '❀';
@@ -460,9 +415,8 @@
       el.style.animationDuration = `${6 + Math.random() * 5}s`;
       document.body.appendChild(el);
       setTimeout(() => el.remove(), 11500);
-    }, 1100);
+    }, 1300);
 
-    // Fireworks on Yes
     function launchFireworks() {
       const canvas = document.getElementById('fireworksCanvas');
       const ctx = canvas.getContext('2d');
@@ -477,353 +431,4 @@
         const cy = canvas.height * (0.2 + Math.random() * 0.35);
         for (let i = 0; i < 28; i++) {
           const angle = (Math.PI * 2 * i) / 28;
-          const speed = 2 + Math.random() * 4.5;
-          particles.push({
-            x: cx, y: cy,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            alpha: 1,
-            color: colors[i % colors.length]
-          });
-        }
-      }
-
-      let frame = 0;
-      function tick() {
-        frame++;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        particles.forEach(p => {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.08;
-          p.alpha -= 0.018;
-          if (p.alpha > 0) {
-            ctx.globalAlpha = p.alpha;
-            ctx.fillStyle = p.color;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        });
-        ctx.globalAlpha = 1;
-        if (frame < 75) requestAnimationFrame(tick);
-        else canvas.classList.add('hidden');
-      }
-      tick();
-    }
-
-    // Gate interactions
-    let noCount = 0;
-    const yesBtn = document.getElementById('yesBtn');
-    const noBtn = document.getElementById('noBtn');
-    const noHint = document.getElementById('noHint');
-    const pageGate = document.getElementById('pageGate');
-    const pageHub = document.getElementById('pageHub');
-
-    function moveNoButton() {
-      noCount++;
-      noHint.textContent = NO_PHRASES[(noCount - 1) % NO_PHRASES.length];
-      const scale = Math.min(1.38, 1 + noCount * 0.07);
-      yesBtn.style.transform = `scale(${scale})`;
-
-      const dx = (Math.random() - 0.5) * 140;
-      const dy = (Math.random() - 0.5) * 50;
-      noBtn.style.transform = `translate(${dx}px, ${dy}px)`;
-    }
-
-    noBtn.addEventListener('pointerenter', moveNoButton);
-    noBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      moveNoButton();
-    });
-
-    yesBtn.addEventListener('click', () => {
-      launchFireworks();
-      showToast('I knew it ♥ Opening your apology hub...');
-      setTimeout(() => {
-        pageGate.classList.add('hidden');
-        pageHub.classList.remove('hidden');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }, 450);
-    });
-
-    document.getElementById('replayGateBtn').addEventListener('click', () => {
-      noCount = 0;
-      yesBtn.style.transform = '';
-      noBtn.style.transform = '';
-      noHint.textContent = '';
-      pageHub.classList.add('hidden');
-      pageGate.classList.remove('hidden');
-    });
-
-    // Tabs
-    const tabBtns = document.querySelectorAll('.tab-btn');
-    const tabPanels = document.querySelectorAll('.tab-panel');
-    tabBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.tab;
-        tabBtns.forEach(b => {
-          b.className = 'tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium text-pinkLight hover:text-pinkBlush transition cursor-pointer';
-        });
-        btn.className = 'tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold bg-pinkSoft text-crimsonDeep transition cursor-pointer';
-        tabPanels.forEach(p => p.classList.toggle('hidden', p.id !== `tab-${target}`));
-        if (target === 'answers') renderAnswersSummary();
-      });
-    });
-
-    // Letter editor
-    function renderLetter() {
-      document.getElementById('letterGreeting').textContent = state.letter.greeting;
-      document.getElementById('letterBody1').textContent = state.letter.body1;
-      document.getElementById('letterBody2').textContent = state.letter.body2;
-      document.getElementById('letterSignoff').textContent = state.letter.signoff;
-
-      document.getElementById('editGreeting').value = state.letter.greeting;
-      document.getElementById('editBody1').value = state.letter.body1;
-      document.getElementById('editBody2').value = state.letter.body2;
-      document.getElementById('editSignoff').value = state.letter.signoff;
-    }
-
-    document.getElementById('toggleEditorBtn').addEventListener('click', () => {
-      document.getElementById('letterEditorDrawer').classList.toggle('hidden');
-    });
-
-    document.getElementById('saveLetterBtn').addEventListener('click', () => {
-      state.letter = {
-        greeting: document.getElementById('editGreeting').value.trim() || DEFAULT_LETTER.greeting,
-        body1: document.getElementById('editBody1').value.trim() || DEFAULT_LETTER.body1,
-        body2: document.getElementById('editBody2').value.trim() || DEFAULT_LETTER.body2,
-        signoff: document.getElementById('editSignoff').value.trim() || DEFAULT_LETTER.signoff
-      };
-      saveState();
-      renderLetter();
-      document.getElementById('letterEditorDrawer').classList.add('hidden');
-      showToast('Apology letter updated ♥');
-    });
-
-    document.getElementById('resetLetterBtn').addEventListener('click', () => {
-      state.letter = { ...DEFAULT_LETTER };
-      saveState();
-      renderLetter();
-      showToast('Reset to default letter');
-    });
-
-    // Questions
-    function updateCounter() {
-      const count = Object.values(state.answers).filter(a => a && (a.text?.trim() || a.rating)).length;
-      document.getElementById('answeredCounter').textContent = `${count} / ${QUESTIONS.length} Saved`;
-    }
-
-    function renderQuestions() {
-      const container = document.getElementById('questionsContainer');
-      container.innerHTML = '';
-      QUESTIONS.forEach(q => {
-        const saved = state.answers[q.id] || { rating: 0, text: '' };
-        const card = document.createElement('div');
-        card.className = 'glass-card rounded-2xl p-5 space-y-3';
-        card.innerHTML = `
-          <div class="flex items-center justify-between">
-            <span class="text-xs uppercase tracking-[0.2em] text-pinkSoft font-semibold">${q.label}</span>
-            <div class="flex gap-1" data-rating-for="${q.id}">
-              ${[1,2,3,4,5].map(n => `
-                <button type="button" data-val="${n}" class="rate-btn w-8 h-8 rounded-lg text-sm font-bold border transition cursor-pointer ${
-                  saved.rating === n
-                    ? 'bg-pinkSoft text-crimsonDeep border-pinkSoft'
-                    : 'bg-crimsonDeep/70 text-pinkLight border-pinkLight/25'
-                }">${n}</button>
-              `).join('')}
-            </div>
-          </div>
-          <p class="font-serif text-base sm:text-lg text-pinkBlush">${q.text}</p>
-          <textarea rows="2" placeholder="Write your honest answer..." class="q-input w-full rounded-xl bg-crimsonDeep/80 border border-pinkLight/25 px-3.5 py-2.5 text-sm text-pinkBlush focus:outline-none focus:border-pinkSoft">${saved.text || ''}</textarea>
-          <div class="flex justify-end">
-            <button type="button" class="save-q-btn px-4 py-2 rounded-xl bg-pinkSoft/20 border border-pinkSoft/40 text-pinkBlush text-xs font-semibold hover:bg-pinkSoft/30 transition cursor-pointer">
-              Save Answer
-            </button>
-          </div>
-        `;
-
-        card.querySelectorAll('.rate-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const val = Number(btn.dataset.val);
-            state.answers[q.id] = { ...(state.answers[q.id] || {}), rating: val };
-            saveState();
-            renderQuestions();
-            updateCounter();
-          });
-        });
-
-        card.querySelector('.save-q-btn').addEventListener('click', () => {
-          const textVal = card.querySelector('.q-input').value.trim();
-          state.answers[q.id] = { ...(state.answers[q.id] || {}), text: textVal };
-          saveState();
-          updateCounter();
-          showToast(`Saved ${q.label} ♥`);
-        });
-
-        container.appendChild(card);
-      });
-      updateCounter();
-    }
-
-    // Answers Summary
-    function renderAnswersSummary() {
-      const list = document.getElementById('answersSummaryList');
-      list.innerHTML = '';
-      QUESTIONS.forEach(q => {
-        const a = state.answers[q.id];
-        const row = document.createElement('div');
-        row.className = 'rounded-2xl bg-crimsonDeep/70 border border-pinkLight/15 p-4';
-        row.innerHTML = `
-          <div class="flex items-center justify-between gap-2 mb-1">
-            <span class="text-xs font-semibold text-pinkSoft">${q.label}: ${q.text}</span>
-            <span class="text-xs font-bold text-pinkBlush">${a?.rating ? `${a.rating}/5 ♥` : '—'}</span>
-          </div>
-          <p class="text-sm text-pinkLight/90">${a?.text ? a.text : '<span class="italic text-pinkLight/50">No answer yet</span>'}</p>
-        `;
-        list.appendChild(row);
-      });
-
-      if (state.wheelResult) {
-        const w = document.createElement('div');
-        w.className = 'rounded-2xl bg-pinkSoft/10 border border-pinkSoft/30 p-4 text-sm text-pinkBlush';
-        w.innerHTML = `<strong>Spun Makeup Date:</strong> ${state.wheelResult}`;
-        list.appendChild(w);
-      }
-    }
-
-    document.getElementById('copyAnswersBtn').addEventListener('click', async () => {
-      const lines = QUESTIONS.map(q => {
-        const a = state.answers[q.id] || {};
-        return `${q.label} (${a.rating || '-'}/5): ${a.text || 'No answer'}`;
-      });
-      if (state.wheelResult) lines.push(`Makeup Date: ${state.wheelResult}`);
-      try {
-        await navigator.clipboard.writeText(lines.join('\n'));
-        showToast('Summary copied to clipboard ♥');
-      } catch {
-        showToast('Couldn’t copy automatically—select text manually.');
-      }
-    });
-
-    document.getElementById('clearAnswersBtn').addEventListener('click', () => {
-      state.answers = {};
-      state.wheelResult = '';
-      saveState();
-      renderQuestions();
-      renderAnswersSummary();
-      document.getElementById('wheelResult').textContent = '';
-      showToast('Cleared saved answers');
-    });
-
-    // Game 1: Catch the Lilies
-    const lilyCanvas = document.getElementById('lilyGameCanvas');
-    const lilyCtx = lilyCanvas.getContext('2d');
-    let lilyItems = [];
-    let lilyScore = 0;
-    let lilyTimer = null;
-    let lilyAnim = null;
-    let lilyRunning = false;
-
-    function resizeLilyCanvas() {
-      const rect = lilyCanvas.getBoundingClientRect();
-      lilyCanvas.width = rect.width;
-      lilyCanvas.height = rect.height;
-    }
-
-    function startLilyGame() {
-      resizeLilyCanvas();
-      lilyItems = [];
-      lilyScore = 0;
-      let timeLeft = 20;
-      lilyRunning = true;
-      document.getElementById('lilyScore').textContent = '0';
-      document.getElementById('lilyTime').textContent = '20';
-      document.getElementById('lilyReward').textContent = '';
-      document.getElementById('lilyOverlay').classList.add('hidden');
-
-      clearInterval(lilyTimer);
-      cancelAnimationFrame(lilyAnim);
-
-      lilyTimer = setInterval(() => {
-        timeLeft--;
-        document.getElementById('lilyTime').textContent = String(timeLeft);
-        if (timeLeft <= 0) {
-          lilyRunning = false;
-          clearInterval(lilyTimer);
-          cancelAnimationFrame(lilyAnim);
-          document.getElementById('lilyOverlay').classList.remove('hidden');
-          document.getElementById('lilyReward').textContent =
-            lilyScore >= 10
-              ? `Secret unlocked (${lilyScore} caught): Every lily is yours—I’m keeping my promise.`
-              : `You caught ${lilyScore}. Hit 10+ to unlock the secret note!`;
-        }
-      }, 1000);
-
-      function loop() {
-        if (!lilyRunning) return;
-        lilyCtx.clearRect(0, 0, lilyCanvas.width, lilyCanvas.height);
-
-        if (Math.random() < 0.07) {
-          lilyItems.push({
-            x: 24 + Math.random() * (lilyCanvas.width - 48),
-            y: -20,
-            vy: 1.8 + Math.random() * 2.2,
-            glyph: Math.random() > 0.4 ? '❀' : '♥'
-          });
-        }
-
-        lilyItems.forEach(item => {
-          item.y += item.vy;
-          lilyCtx.font = '28px sans-serif';
-          lilyCtx.fillStyle = item.glyph === '❀' ? '#ffe5ec' : '#ff8fab';
-          lilyCtx.fillText(item.glyph, item.x - 14, item.y);
-        });
-
-        lilyItems = lilyItems.filter(i => i.y < lilyCanvas.height + 30);
-        lilyAnim = requestAnimationFrame(loop);
-      }
-      loop();
-    }
-
-    lilyCanvas.addEventListener('pointerdown', (e) => {
-      if (!lilyRunning) return;
-      const rect = lilyCanvas.getBoundingClientRect();
-      const px = e.clientX - rect.left;
-      const py = e.clientY - rect.top;
-      for (let i = lilyItems.length - 1; i >= 0; i--) {
-        const it = lilyItems[i];
-        if (Math.hypot(px - it.x, py - it.y) < 34) {
-          lilyItems.splice(i, 1);
-          lilyScore++;
-          document.getElementById('lilyScore').textContent = String(lilyScore);
-          break;
-        }
-      }
-    });
-
-    document.getElementById('startLilyGameBtn').addEventListener('click', startLilyGame);
-
-    // Game 2: Spin Wheel
-    let wheelDeg = 0;
-    document.getElementById('spinWheelBtn').addEventListener('click', () => {
-      const idx = Math.floor(Math.random() * DATE_IDEAS.length);
-      wheelDeg += 1440 + idx * 90 + Math.floor(Math.random() * 50);
-      document.getElementById('wheelSpinner').style.transform = `rotate(${wheelDeg}deg)`;
-      const idea = DATE_IDEAS[idx];
-      state.wheelResult = idea;
-      saveState();
-      setTimeout(() => {
-        document.getElementById('wheelResult').textContent = `Result: ${idea}`;
-      }, 3850);
-    });
-
-    // Init
-    renderLetter();
-    renderQuestions();
-    if (state.wheelResult) {
-      document.getElementById('wheelResult').textContent = `Result: ${state.wheelResult}`;
-    }
-  </script>
-</body>
-</html>
+          const speed = 2 +
