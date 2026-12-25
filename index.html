@@ -7,7 +7,6 @@
   <style>
     :root {
       --bg-dark: #160409;
-      --bg-card: #280812;
       --bg-card-soft: #360c19;
       --pink: #ff9ebb;
       --pink-bright: #ff6b9d;
@@ -15,124 +14,313 @@
       --muted: #d6a4b3;
       --border: rgba(255, 158, 187, 0.22);
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: system-ui, -apple-system, sans-serif;
       background: radial-gradient(circle at top, #4a0d20 0%, var(--bg-dark) 70%);
       color: var(--cream);
       display: flex;
       justify-content: center;
       padding: 18px 14px 48px;
     }
-
-    .shell {
-      width: 100%;
-      max-width: 520px;
-      position: relative;
-      z-index: 2;
-    }
-
+    .shell { width: 100%; max-width: 520px; position: relative; z-index: 2; }
     .card {
-      background: linear-gradient(180deg, rgba(54, 12, 25, 0.94), rgba(26, 5, 12, 0.96));
+      background: linear-gradient(180deg, rgba(54, 12, 25, 0.95), rgba(26, 5, 12, 0.97));
       border: 1px solid var(--border);
       border-radius: 26px;
       padding: 26px 20px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
-
-    .eyebrow {
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      font-size: 0.72rem;
-      color: var(--pink);
-      text-align: center;
-      margin-bottom: 8px;
-    }
-
-    h1, h2, h3 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-weight: 600;
-    }
-
-    .gate-title {
-      font-size: 2.1rem;
-      text-align: center;
-      margin-bottom: 14px;
-    }
-
+    .eyebrow { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.72rem; color: var(--pink); text-align: center; margin-bottom: 8px; }
+    h1, h2, h3 { font-family: Georgia, serif; font-weight: 600; }
+    .gate-title { font-size: 2.1rem; text-align: center; margin-bottom: 14px; }
     .bear-wrap {
-      width: 170px;
-      height: 170px;
-      margin: 10px auto 16px;
-      border-radius: 50%;
+      width: 170px; height: 170px; margin: 10px auto 16px; border-radius: 50%;
       background: radial-gradient(circle, rgba(255, 158, 187, 0.18), rgba(22, 4, 9, 0.4));
-      display: grid;
-      place-items: center;
+      display: grid; place-items: center;
     }
-
-    .gate-copy {
-      text-align: center;
-      color: var(--muted);
-      line-height: 1.55;
-      margin-bottom: 20px;
-      font-size: 0.98rem;
-    }
-
-    .nostalgia {
-      min-height: 24px;
-      text-align: center;
-      color: var(--pink);
-      font-style: italic;
-      font-size: 0.92rem;
-      margin-bottom: 14px;
-    }
-
-    .gate-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      align-items: center;
-    }
-
-    button {
-      cursor: pointer;
-      border: none;
-      font-family: inherit;
-      font-weight: 600;
-      transition: transform 0.22s ease, opacity 0.22s ease, background 0.2s ease;
-    }
-
+    .gate-copy { text-align: center; color: var(--muted); line-height: 1.55; margin-bottom: 18px; font-size: 0.98rem; }
+    .nostalgia { min-height: 24px; text-align: center; color: var(--pink); font-style: italic; font-size: 0.92rem; margin-bottom: 14px; }
+    .gate-actions { display: flex; flex-direction: column; gap: 12px; }
+    button { cursor: pointer; border: none; font-family: inherit; font-weight: 600; touch-action: manipulation; transition: transform 0.2s ease, opacity 0.2s ease; }
     .btn-yes {
-      width: 100%;
-      padding: 16px 22px;
-      border-radius: 18px;
+      width: 100%; padding: 16px 22px; border-radius: 18px;
       background: linear-gradient(135deg, #ffc2d4, var(--pink-bright));
-      color: #24040e;
-      font-size: 1.12rem;
-      box-shadow: 0 10px 28px rgba(255, 107, 157, 0.35);
+      color: #24040e; font-size: 1.12rem;
     }
-
     .btn-no {
-      width: 100%;
-      padding: 13px 18px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      font-size: 0.98rem;
-      transform-origin: center;
+      width: 100%; padding: 13px 18px; border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06); color: var(--muted);
+      border: 1px solid var(--border); font-size: 0.98rem;
+    }
+    .hub-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+    .hub-title { font-size: 1.85rem; line-height: 1.1; }
+    .btn-ghost { padding: 10px 14px; border-radius: 14px; background: var(--bg-card-soft); color: var(--pink); border: 1px solid var(--border); font-size: 0.85rem; }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: rgba(0, 0, 0, 0.32); padding: 6px; border-radius: 18px; margin-bottom: 18px; }
+    .tab-btn { padding: 11px 8px; border-radius: 13px; background: transparent; color: var(--muted); font-size: 0.92rem; }
+    .tab-btn.active { background: var(--pink); color: #24040e; }
+    .letter-box p { line-height: 1.72; margin-bottom: 14px; font-size: 0.98rem; }
+    .q-summary { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
+    .badge { background: var(--bg-card-soft); border: 1px solid var(--border); color: var(--pink); padding: 6px 12px; border-radius: 999px; font-size: 0.84rem; white-space: nowrap; }
+    .q-card { background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); border-radius: 20px; padding: 16px; margin-bottom: 14px; }
+    .q-meta { font-size: 0.74rem; letter-spacing: 0.1em; color: var(--pink); margin-bottom: 6px; display: flex; justify-content: space-between; }
+    .q-prompt { font-family: Georgia, serif; font-size: 1.15rem; margin-bottom: 12px; }
+    .hearts { display: flex; gap: 8px; margin-bottom: 12px; }
+    .heart-btn { width: 38px; height: 38px; border-radius: 12px; background: rgba(255, 255, 255, 0.06); color: var(--muted); font-size: 1.05rem; }
+    .heart-btn.active { background: var(--pink-bright); color: #fff; }
+    textarea { width: 100%; min-height: 82px; border-radius: 14px; border: 1px solid var(--border); background: rgba(0, 0, 0, 0.35); color: var(--cream); padding: 12px; font-family: inherit; margin-bottom: 10px; }
+    .btn-save { padding: 11px 18px; border-radius: 14px; background: var(--pink); color: #24040e; font-size: 0.92rem; }
+    .game-card { background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); border-radius: 20px; padding: 18px; margin-bottom: 14px; text-align: center; }
+    .game-card p { color: var(--muted); margin: 8px 0 14px; }
+    #fireworksCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 50; display: none; }
+    #errBox { display: none; margin-top: 12px; padding: 10px; border-radius: 12px; background: #3b0916; color: #ffd6e4; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <canvas id="fireworksCanvas"></canvas>
+
+  <main class="shell">
+    <section id="pageGate" class="card">
+      <div class="eyebrow">A Little Question First</div>
+      <h1 class="gate-title">Do you love me?</h1>
+      <div class="bear-wrap">
+        <svg viewBox="0 0 160 160" width="146" height="146">
+          <circle cx="42" cy="48" r="20" fill="#8b3a52" />
+          <circle cx="118" cy="48" r="20" fill="#8b3a52" />
+          <circle cx="80" cy="78" r="44" fill="#9e4762" />
+          <circle cx="63" cy="72" r="5" fill="#1d070e" />
+          <circle cx="97" cy="72" r="5" fill="#1d070e" />
+          <ellipse cx="54" cy="84" rx="7" ry="4.5" fill="#ff9ebb" opacity="0.65" />
+          <ellipse cx="106" cy="84" rx="7" ry="4.5" fill="#ff9ebb" opacity="0.65" />
+          <ellipse cx="80" cy="84" rx="6" ry="4.5" fill="#2d0914" />
+          <path d="M44 128 Q80 102 116 128 L104 146 L56 146 Z" fill="#6d253b" />
+          <path d="M80 118 C72 100 50 102 52 118 C62 120 72 122 80 118 Z" fill="#fff5f7" />
+          <path d="M80 118 C88 100 110 102 108 118 C98 120 88 122 80 118 Z" fill="#fff5f7" />
+          <circle cx="80" cy="116" r="5" fill="#ffcf56" />
+        </svg>
+      </div>
+      <p class="gate-copy">I brought you lilies because I owe you my whole heart. Be honest with me...</p>
+      <div id="nostalgiaMsg" class="nostalgia"></div>
+      <div class="gate-actions">
+        <button id="yesBtn" type="button" class="btn-yes">Yes, I do ♥</button>
+        <button id="noBtn" type="button" class="btn-no">No</button>
+      </div>
+      <div id="errBox"></div>
+    </section>
+
+    <section id="pageHub" class="card" style="display:none;">
+      <div class="hub-header">
+        <div>
+          <div class="eyebrow" style="text-align:left;">From My Heart</div>
+          <h2 class="hub-title">I'm So Sorry, My Love</h2>
+        </div>
+        <button id="replayGateBtn" type="button" class="btn-ghost">Replay Gate</button>
+      </div>
+
+      <nav class="tabs">
+        <button type="button" class="tab-btn active" data-tab="apology">Apology</button>
+        <button type="button" class="tab-btn" data-tab="questions">Questions</button>
+        <button type="button" class="tab-btn" data-tab="games">Games</button>
+      </nav>
+
+      <div id="tab-apology" class="letter-box">
+        <p>I hate that I hurt you. You mean more to me than my pride, my excuses, or my bad moments.</p>
+        <p>Thank you for every laugh, every late talk, and every memory we've built. I'm listening, I'm learning, and I want to make it right with you.</p>
+      </div>
+
+      <div id="tab-questions" style="display:none;">
+        <div class="q-summary">
+          <div>
+            <h3>Questions For You</h3>
+            <p class="gate-copy" style="text-align:left;margin:0;">Pick a heart rating, write your answer, and save.</p>
+          </div>
+          <span id="savedCounter" class="badge">0 / 10 Saved</span>
+        </div>
+        <div id="questionsList"></div>
+      </div>
+
+      <div id="tab-games" style="display:none;">
+        <div class="game-card">
+          <h3>Forgiveness Meter</h3>
+          <p id="hugStatus">Tap to send a tight hug.</p>
+          <button id="hugBtn" type="button" class="btn-save">Send Hug (+20%)</button>
+        </div>
+        <div class="game-card">
+          <h3>Date Voucher Draw</h3>
+          <p id="voucherText">Draw a promise for our next meetup.</p>
+          <button id="voucherBtn" type="button" class="btn-save">Draw Voucher</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    window.onerror = function (msg, line) {
+      var box = document.getElementById("errBox");
+      if (box) { box.style.display = "block"; box.textContent = "JS Error: " + msg + " (line " + line + ")"; }
+    };
+
+    var WEB3FORMS_KEY = "f4854516-e237-44e2-b080-f72460497e4a";
+    var STORAGE_KEY = "lily_apology_answers_v1";
+    var NOSTALGIA = [
+      "Remember our first late-night call when neither of us wanted to hang up?",
+      "I still think about how you smiled the first time you held my hand.",
+      "Don't shrink away from us... I miss your voice already.",
+      "Even when I mess up, my favorite place is still next to you.",
+      "Please don't let one bad moment erase all our best days."
+    ];
+    var QUESTIONS = [
+      { id: "q1", tag: "LOVE", prompt: "Do you still love me, even when I'm being an idiot?" },
+      { id: "q2", tag: "HUGS", prompt: "Do you like my hugs when I pull you all the way against me?" },
+      { id: "q3", tag: "MEMORY", prompt: "What's your favorite memory of us together?" },
+      { id: "q4", tag: "HONESTY", prompt: "What did I do that hurt you the most this time?" },
+      { id: "q5", tag: "TEASE", prompt: "What's one thing I do that drives you crazy (in a good way)?" },
+      { id: "q6", tag: "CLOSENESS", prompt: "Where do you want my hands next time we're alone?" },
+      { id: "q7", tag: "REASSURANCE", prompt: "What do you need from me to feel completely safe again?" },
+      { id: "q8", tag: "CRAVINGS", prompt: "If we could teleport right now, what are we doing first?" },
+      { id: "q9", tag: "CONFESSION", prompt: "What's a secret thought about me you haven't said out loud?" },
+      { id: "q10", tag: "FUTURE", prompt: "Can we make up for this with a night just for us?" }
+    ];
+    var VOUCHERS = ["Coffee + pastries on me", "Movie night & blanket fort", "Long drive with your playlist", "Ice cream & sunset walk"];
+
+    var noClicks = 0, hugPercent = 0, busy = false, answers = {};
+    try { answers = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {}; } catch (e) {}
+
+    function saveLocal() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(answers)); } catch (e) {} }
+    function esc(s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+    function openHub() {
+      document.getElementById("pageGate").style.display = "none";
+      document.getElementById("pageHub").style.display = "block";
+      renderQuestions();
+      busy = false;
     }
 
-    .hub-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 16px;
+    function fireworks(done) {
+      var c = document.getElementById("fireworksCanvas");
+      if (!c || !c.getContext) return done();
+      var finished = false;
+      function finish() { if (finished) return; finished = true; c.style.display = "none"; done(); }
+      var t = setTimeout(finish, 2000);
+      try {
+        var ctx = c.getContext("2d");
+        c.width = window.innerWidth || 360; c.height = window.innerHeight || 640; c.style.display = "block";
+        var cols = ["#ff9ebb", "#ff4d88", "#ffd6e4", "#fff3f6", "#ffbe55"], ps = [];
+        for (var b = 0; b < 5; b++) {
+          var cx = c.width * (0.2 + Math.random() * 0.6), cy = c.height * (0.2 + Math.random() * 0.35);
+          for (var i = 0; i < 24; i++) {
+            var a = (Math.PI * 2 * i) / 24, sp = 2 + Math.random() * 4;
+            ps.push({ x: cx, y: cy, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp, life: 1, col: cols[(b+i)%cols.length] });
+          }
+        }
+        var start = Date.now();
+        function step() {
+          ctx.clearRect(0, 0, c.width, c.height);
+          for (var j = 0; j < ps.length; j++) {
+            var p = ps[j]; p.x += p.vx; p.y += p.vy; p.vy += 0.06; p.life -= 0.022;
+            if (p.life > 0) { ctx.globalAlpha = p.life; ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, Math.PI * 2); ctx.fill(); }
+          }
+          if (Date.now() - start < 1700) requestAnimationFrame(step);
+          else { clearTimeout(t); finish(); }
+        }
+        requestAnimationFrame(step);
+      } catch (e) { clearTimeout(t); finish(); }
+    }
+
+    function renderQuestions() {
+      var list = document.getElementById("questionsList"), saved = 0;
+      var html = "";
+      for (var i = 0; i < QUESTIONS.length; i++) {
+        var q = QUESTIONS[i], e = answers[q.id] || { hearts: 0, text: "", saved: false };
+        if (e.saved) saved++;
+        var hs = "";
+        for (var n = 1; n <= 5; n++) {
+          hs += '<button type="button" class="heart-btn ' + (e.hearts >= n ? "active" : "") + '" data-h="' + q.id + '|' + n + '">♥</button>';
+        }
+        html += '<article class="q-card"><div class="q-meta"><span>QUESTION ' + (i+1) + ' · ' + q.tag + '</span><span>' + (e.saved ? "Saved" : "Not saved yet") + '</span></div>'
+          + '<div class="q-prompt">' + esc(q.prompt) + '</div><div class="hearts">' + hs + '</div>'
+          + '<textarea data-q="' + q.id + '" placeholder="Write your answer...">' + esc(e.text) + '</textarea>'
+          + '<button type="button" class="btn-save" data-s="' + q.id + '">Save Answer</button></article>';
+      }
+      list.innerHTML = html;
+      document.getElementById("savedCounter").textContent = saved + " / " + QUESTIONS.length + " Saved";
+    }
+
+    document.getElementById("yesBtn").addEventListener("click", function () {
+      if (busy) return; busy = true; fireworks(openHub);
+    });
+
+    document.getElementById("noBtn").addEventListener("click", function () {
+      noClicks++;
+      var noBtn = document.getElementById("noBtn"), yesBtn = document.getElementById("yesBtn");
+      noBtn.style.transform = "scale(" + Math.max(0.2, 1 - noClicks * 0.14).toFixed(2) + ")";
+      noBtn.style.opacity = Math.max(0.12, 1 - noClicks * 0.15).toFixed(2);
+      yesBtn.style.transform = "scale(" + Math.min(1.22, 1 + noClicks * 0.045).toFixed(2) + ")";
+      document.getElementById("nostalgiaMsg").textContent = NOSTALGIA[(noClicks - 1) % NOSTALGIA.length];
+    });
+
+    document.getElementById("replayGateBtn").addEventListener("click", function () {
+      noClicks = 0;
+      document.getElementById("noBtn").style.transform = "scale(1)";
+      document.getElementById("noBtn").style.opacity = "1";
+      document.getElementById("yesBtn").style.transform = "scale(1)";
+      document.getElementById("nostalgiaMsg").textContent = "";
+      document.getElementById("pageHub").style.display = "none";
+      document.getElementById("pageGate").style.display = "block";
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var t = b.getAttribute("data-tab");
+        document.querySelectorAll(".tab-btn").forEach(function (x) { x.classList.toggle("active", x === b); });
+        ["apology", "questions", "games"].forEach(function (n) {
+          document.getElementById("tab-" + n).style.display = n === t ? "block" : "none";
+        });
+      });
+    });
+
+    document.getElementById("questionsList").addEventListener("click", function (ev) {
+      var btn = ev.target.closest("button");
+      if (!btn) return;
+      var h = btn.getAttribute("data-h"), s = btn.getAttribute("data-s");
+      if (h) {
+        var p = h.split("|"), qid = p[0], r = Number(p[1]);
+        answers[qid] = answers[qid] || { hearts: 0, text: "", saved: false };
+        answers[qid].hearts = r; saveLocal(); renderQuestions();
+      } else if (s) {
+        var ta = document.querySelector('textarea[data-q="' + s + '"]');
+        var cur = answers[s] || { hearts: 0, text: "", saved: false };
+        cur.text = ta ? ta.value.trim() : cur.text; cur.saved = true;
+        answers[s] = cur; saveLocal(); renderQuestions();
+        var q = QUESTIONS.find(function (x) { return x.id === s; });
+        if (q && window.fetch) {
+          fetch("https://api.web3forms.com/submit", {
+            method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: "Apology Answer: " + q.prompt, question: q.prompt, hearts: cur.hearts, answer: cur.text })
+          }).catch(function () {});
+        }
+      }
+    });
+
+    document.getElementById("questionsList").addEventListener("input", function (ev) {
+      var ta = ev.target.closest("textarea[data-q]");
+      if (!ta) return;
+      var qid = ta.getAttribute("data-q");
+      answers[qid] = answers[qid] || { hearts: 0, text: "", saved: false };
+      answers[qid].text = ta.value; saveLocal();
+    });
+
+    document.getElementById("hugBtn").addEventListener("click", function () {
+      hugPercent = Math.min(100, hugPercent + 20);
+      document.getElementById("hugStatus").textContent = hugPercent >= 100 ? "100% Forgiveness Hug Locked In ♥" : "Hug meter: " + hugPercent + "%";
+    });
+
+    document.getElementById("voucherBtn").addEventListener("click", function () {
+      document.getElementById("voucherText").textContent = "Voucher: " + VOUCHERS[Math.floor(Math.random() * VOUCHERS.length)];
+    });
+
+    renderQuestions();
+  </script>
+</body>
+</html>
