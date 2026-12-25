@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You — My Apology</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #5c0d20 0%, #2a0610 48%, #1a050a 100%);
+      color: #ffe5ec;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .wrap {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(59, 8, 20, 0.85);
+      border: 1px solid rgba(255, 194, 209, 0.25);
+      border-radius: 28px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #ffc2d1;
+      margin: 0 0 8px;
+    }
+    h1, h2, h3 {
+      font-family: Georgia, serif;
+      margin: 0 0 12px;
+      color: #ffe5ec;
+    }
+    h1 { font-size: 34px; }
+    .sub {
+      font-size: 14px;
+      color: #ffc2d1;
+      line-height: 1.55;
+      margin: 0 0 18px;
+    }
+    .bear-box {
+      width: 190px;
+      height: 190px;
+      margin: 0 auto 14px;
+    }
+    @keyframes breath {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .bear-anim { animation: breath 3.2s ease-in-out infinite; transform-origin: center bottom; }
+    .btns {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+      margin-top: 8px;
+    }
+    button {
+      border: 0;
+      border-radius: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    #yesBtn {
+      width: 100%;
+      padding: 15px 24px;
+      font-size: 17px;
+      background: linear-gradient(90deg, #ff8fab, #ffc2d1);
+      color: #1a050a;
+    }
+    #noBtn {
+      width: 100%;
+      padding: 12px 20px;
+      font-size: 14px;
+      background: rgba(26, 5, 10, 0.85);
+      color: #ffc2d1;
+      border: 1px solid rgba(255, 194, 209, 0.35);
+    }
+    #noHint {
+      min-height: 24px;
+      font-size: 13px;
+      font-style: italic;
+      color: #ff8fab;
+      margin: 12px 0 0;
+    }
+    .hub {
+      display: none;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .small-btn {
+      padding: 9px 12px;
+      font-size: 12px;
+      background: #3b0814;
+      color: #ffe5ec;
+      border: 1px solid rgba(255,194,209,0.25);
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab {
+      padding: 11px 8px;
+      font-size: 13px;
+      background: #2a0610;
+      color: #ffc2d1;
+      border: 1px solid rgba(255,194,209,0.2);
+    }
+    .tab.active {
+      background: #ff8fab;
+      color: #1a050a;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .letter {
+      background: rgba(59, 8, 20, 0.82);
+      border: 1px solid rgba(255,194,209,0.22);
+      border-radius: 24px;
+      padding: 24px;
+      font-family: Georgia, serif;
+      font-size: 16px;
+      line-height: 1.75;
+    }
+    .q-card {
+      background: rgba(59, 8, 20, 0.82);
+      border: 1px solid rgba(255,194,209,0.22);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 12px;
+    }
+    textarea {
+      width: 100%;
+      margin-top: 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,194,209,0.25);
+      background: #1a050a;
+      color: #ffe5ec;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .rates { display: flex; gap: 6px; margin-top: 8px; }
+    .rate {
+      width: 34px; height: 34px; border-radius: 10px; font-size: 13px;
+      background: #1a050a; color: #ffc2d1; border: 1px solid rgba(255,194,209,0.25);
+    }
+    .rate.active { background: #ff8fab; color: #1a050a; }
+    .save-btn {
+      margin-top: 10px; padding: 9px 14px; font-size: 12px;
+      background: #ff8fab; color: #1a050a;
+    }
+    .toast {
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+      background: #ff8fab; color: #1a050a; font-weight: 700; font-size: 13px;
+      padding: 10px 16px; border-radius: 999px; display: none; z-index: 99;
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <section id="pageGate" class="wrap">
+    <div class="card">
+      <p class="eyebrow">A Little Question First</p>
+      <h1>Do you love me?</h1>
+      <div class="bear-box">
+        <svg viewBox="0 0 280 280" width="100%" height="100%">
+          <g class="bear-anim">
+            <circle cx="76" cy="78" r="28" fill="#8b3a4a" />
+            <circle cx="76" cy="78" r="15" fill="#ff8fab" opacity="0.8" />
+            <circle cx="204" cy="78" r="28" fill="#8b3a4a" />
+            <circle cx="204" cy="78" r="15" fill="#ff8fab" opacity="0.8" />
+            <ellipse cx="140" cy="198" rx="64" ry="56" fill="#9c4254" />
+            <ellipse cx="140" cy="122" rx="72" ry="62" fill="#9c4254" />
+            <ellipse cx="140" cy="140" rx="32" ry="23" fill="#ffe5ec" />
+            <ellipse cx="140" cy="132" rx="10" ry="7" fill="#3b0814" />
+            <path d="M128 147 Q140 158 152 147" stroke="#3b0814" stroke-width="3.5" fill="none" stroke-linecap="round" />
+            <circle cx="110" cy="116" r="8.5" fill="#1a050a" />
+            <circle cx="170" cy="116" r="8.5" fill="#1a050a" />
+            <ellipse cx="90" cy="134" rx="12" ry="7" fill="#ff8fab" opacity="0.7" />
+            <ellipse cx="190" cy="134" rx="12" ry="7" fill="#ff8fab" opacity="0.7" />
+          </g>
+          <path d="M116 218 L140 256 L164 218 Z" fill="#5c0d20" stroke="#ffc2d1" stroke-width="1.5" />
+          <circle cx="112" cy="186" r="20" fill="#ff8fab" />
+          <circle cx="168" cy="186" r="20" fill="#fff5f7" />
+          <circle cx="140" cy="174" r="24" fill="#ffffff" />
+        </svg>
+      </div>
+      <p id="sub" class="sub">I brought you lilies because I owe you my whole heart. Be honest with me…</p>
+      <div class="btns">
+        <button id="yesBtn" type="button" onclick="handleYes()">Yes, I do ♥</button>
+        <button id="noBtn" type="button" onclick="handleNo()">No</button>
+      </div>
+      <p id="noHint"></p>
+    </div>
+  </section>
+
+  <main id="pageHub" class="hub">
+    <div class="topbar">
+      <div>
+        <p class="eyebrow" style="margin:0">From My Heart</p>
+        <h2 style="margin:0">I’m So Sorry, Ikram</h2>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="small-btn" type="button" onclick="toggleSound()" id="sndBtn">🔊 Sound</button>
+        <button class="small-btn" type="button" onclick="replayGate()">Replay</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" type="button" onclick="switchTab('apology', this)">Apology</button>
+      <button class="tab" type="button" onclick="switchTab('questions', this)">20 Questions</button>
+      <button class="tab" type="button" onclick="switchTab('games', this)">Games</button>
+    </div>
+
+    <section id="panel-apology" class="panel active">
+      <div class="letter">
+        <p><em>My dearest Ikram,</em></p>
+        <p>I’m sitting here with so much regret in my chest, wishing I could rewind the clock and take back every word or moment that made your eyes heavy. You mean more to me than I ever know how to put into words, and knowing that I was the reason you felt hurt, unheard, or disappointed breaks my heart completely. You have always given me warmth, patience, and softness, and I hate myself for ever giving you anything less than the gentle, steady love you deserve.</p>
+        <p>This isn’t just a quick “sorry” to make the silence go away—it’s me owning my mistakes with my whole heart. I want to listen better, hold you closer, and prove through my actions every single day that your trust is safe with me. Please take your time with me, and whenever your heart is ready, let me make it up to you.</p>
+        <p style="color:#ff8fab;font-weight:700">Forever yours, with all my love and tenderness.</p>
+      </div>
+    </section>
+
+    <section id="panel-questions" class="panel">
+      <div id="qList"></div>
+    </section>
+
+    <section id="panel-games" class="panel">
+      <div class="letter" style="text-align:center">
+        <h3>Spin the Makeup Date</h3>
+        <p class="sub">Tap to pick how I spoil you tonight.</p>
+        <button class="save-btn" style="font-size:15px;padding:12px 22px" type="button" onclick="spinDate()">Spin ♥</button>
+        <p id="dateOut" style="margin-top:16px;color:#ff8fab;font-weight:700"></p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const ACCESS_KEY = 'f4854516-e237-44e2-b080-f72460497e4a';
+    const NO_LINES = [
+      'Are you sure? My heart just dropped a little…',
+      'Really? After everything we share, you’d say no to me?',
+      'Please don’t break my heart like that, Ikram…',
+      'I know I messed up, and it hurts seeing you pull away.',
+      'Every time you shrink it, I just miss you more…',
+      'Okay… I’ll wait right here until you press Yes ♥'
+    ];
+    const QUESTIONS = [
+      'What is the one thing I do that makes your heart race the fastest?',
+      'Where is your absolute favorite place for me to kiss you?',
+      'What’s a romantic fantasy you’ve been wanting us to try together?',
+      'When I look straight into your eyes, what do you want me to do next?',
+      'What’s your favorite memory of us alone together?',
+      'If I could hold you right now for 10 minutes, how would we sit?',
+      'What outfit or scent on me drives you the craziest?',
+      'What’s one naughty or flirty text you’ve wanted to send me late at night?',
+      'Do you prefer slow, soft kisses or passionate kisses?',
+      'What’s the most romantic surprise I could pull off this month?',
+      'Which song makes you think of us?',
+      'If we had a weekend in a private cabin, what’s first?',
+      'What’s one compliment from me that instantly melts you?',
+      'Tell me one thing you love about how I hug you.',
+      'How do you want me to whisper I’m sorry face to face?',
+      'What’s your secret weakness when we’re cuddling?',
+      'What’s one promise you want me to keep forever?',
+      'When you miss me at night, what goes through your mind?',
+      'How badly do you want me next to you right now (1–5)?',
+      'Write anything you want me to read before sleeping.'
+    ];
+    const DATES = [
+      'Candlelit dinner + fresh lilies + slow dancing at home.',
+      'Movie marathon under one blanket with zero phones.',
+      'Late-night drive with our playlist + hot chocolate.',
+      'Full massage night + your favorite food.'
+    ];
+
+    let noCount = 0;
+    let soundOn = true;
+    const answers = {};
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => { el.style.display = 'none'; }, 2200);
+    }
+
+    function beep(freq, dur) {
+      if (!soundOn) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        const ctx = beep._ctx || (beep._ctx = new AC());
+        if (ctx.state === 'suspended') ctx.resume();
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.frequency.value = freq;
+        g.gain.value = 0.06;
+        o.connect(g); g.connect(ctx.destination);
+        o.start();
+        o.stop(ctx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function sendMail(text) {
+      try {
+        fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: ACCESS_KEY,
+            subject: 'Ikram Apology Hub',
+            from_name: 'Sorry-hbiba',
+            message: text
+          }),
+          keepalive: true
+        });
+      } catch (e) {}
+    }
+
+    function handleNo() {
+      beep(280, 0.14);
+      noCount++;
+      const noBtn = document.getElementById('noBtn');
+      const yesBtn = document.getElementById('yesBtn');
+      document.getElementById('noHint').textContent = NO_LINES[Math.min(noCount - 1, NO_LINES.length - 1)];
+      document.getElementById('sub').textContent = 'I’m still here, begging softly for your heart…';
+      noBtn.style.transform = 'scale(' + Math.max(0.35, 1 - noCount * 0.12) + ')';
+      yesBtn.style.transform = 'scale(' + Math.min(1.22, 1 + noCount * 0.04) + ')';
+      if (noCount >= 6) noBtn.style.opacity = '0.35';
+    }
+
+    function handleYes() {
+      beep(660, 0.16);
+      setTimeout(() => beep(880, 0.22), 110);
+      sendMail('Gate: Pressed YES (No clicks: ' + noCount + ')');
+      toast('I knew it ♥');
+      document.getElementById('pageGate').style.display = 'none';
+      document.getElementById('pageHub').style.display = 'block';
+    }
+
+    function replayGate() {
+      noCount = 0;
+      document.getElementById('noBtn').style.transform = '';
+      document.getElementById('noBtn').style.opacity = '';
+      document.getElementById('yesBtn').style.transform = '';
+      document.getElementById('noHint').textContent = '';
+      document.getElementById('pageHub').style.display = 'none';
+      document.getElementById('pageGate').style.display = 'flex';
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('sndBtn').textContent = soundOn ? '🔊 Sound' : '🔇 Muted';
+    }
+
+    function switchTab(name, btn) {
+      beep(560, 0.08);
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('panel-' + name).classList.add('active');
+    }
+
+    function spinDate() {
+      beep(740, 0.14);
+      const pick = DATES[Math.floor(Math.random() * DATES.length)];
+      document.getElementById('dateOut').textContent = pick;
+      sendMail('Wheel Date: ' + pick);
+    }
+
+    function buildQuestions() {
+      const box = document.getElementById('qList');
+      QUESTIONS.forEach((q, i) => {
+        const key = 'q' + (i + 1);
+        answers[key] = { rate: 0, text: '' };
+        const div = document.createElement('div');
+        div.className = 'q-card';
+        div.innerHTML =
+          '<div class="eyebrow">Question ' + (i + 1) + ' / 20</div>' +
+          '<div style="font-family:Georgia,serif;font-size:16px">' + q + '</div>' +
+          '<div class="rates">' + [1,2,3,4,5].map(n =>
+            '<button type="button" class="rate" onclick="setRate(\'' + key + '\',' + n + ',this)">' + n + '</button>'
+          ).join('') + '</div>' +
+          '<textarea id="t_' + key + '" rows="2" placeholder="Write your honest answer..."></textarea>' +
+          '<button type="button" class="save-btn" onclick="saveQ(\'' + key + '\',' + (i + 1) + ')">Save Answer</button>';
+        box.appendChild(div);
+      });
+    }
+
+    function setRate(key, n, btn) {
+      beep(620, 0.08);
+      answers[key].rate = n;
+      btn.parentElement.querySelectorAll('.rate').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function saveQ(key, num) {
+      beep(800, 0.12);
+      const txt = document.getElementById('t_' + key).value.trim();
+      answers[key].text = txt;
+      toast('Saved Question ' + num + ' ♥');
+      sendMail('Q' + num + ' (' + answers[key].rate + '/5): ' + txt);
+    }
+
+    buildQuestions();
+  </script>
+</body>
+</html>
