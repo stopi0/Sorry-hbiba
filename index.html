@@ -409,26 +409,4 @@
     setInterval(() => {
       if (document.querySelectorAll('.ambient-heart').length > 18) return;
       const el = document.createElement('div');
-      el.className = 'ambient-heart text-lg';
-      el.textContent = Math.random() > 0.5 ? '♥' : '❀';
-      el.style.left = `${Math.random() * 100}%`;
-      el.style.animationDuration = `${6 + Math.random() * 5}s`;
-      document.body.appendChild(el);
-      setTimeout(() => el.remove(), 11500);
-    }, 1300);
-
-    function launchFireworks() {
-      const canvas = document.getElementById('fireworksCanvas');
-      const ctx = canvas.getContext('2d');
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      canvas.classList.remove('hidden');
-
-      const particles = [];
-      const colors = ['#ff8fab', '#ffc2d1', '#ffe5ec', '#ffffff', '#ff4d8d'];
-      for (let b = 0; b < 4; b++) {
-        const cx = canvas.width * (0.2 + Math.random() * 0.6);
-        const cy = canvas.height * (0.2 + Math.random() * 0.35);
-        for (let i = 0; i < 28; i++) {
-          const angle = (Math.PI * 2 * i) / 28;
-          const speed = 2 +
+      el.class
