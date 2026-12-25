@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You — My Apology</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            crimsonDeep: '#1a050a',
+            crimsonMid: '#3b0814',
+            crimsonRose: '#5c0d20',
+            pinkSoft: '#ff8fab',
+            pinkLight: '#ffc2d1',
+            pinkBlush: '#ffe5ec',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background: radial-gradient(circle at top, #5c0d20 0%, #2a0610 48%, #1a050a 100%);
+      color: #ffe5ec;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 143, 171, 0.55), 0 12px 30px rgba(255, 143, 171, 0.25); }
+      50% { box-shadow: 0 0 0 12px rgba(255, 143, 171, 0), 0 16px 38px rgba(255, 143, 171, 0.42); }
+    }
+
+    .yes-pulse { animation: pulseGlow 2.1s ease-in-out infinite; }
+
+    .glass-card {
+      background: linear-gradient(160deg, rgba(92, 13, 32, 0.52) 0%, rgba(26, 5, 10, 0.78) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 194, 209, 0.22);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 229, 236, 0.14);
+    }
+
+    .wheel-container { transition: transform 3.8s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    #yesBtn, #noBtn {
+      transition: transform 0.22s ease, opacity 0.25s ease;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-pinkSoft/30 selection:text-pinkBlush">
+
+  <div id="toastBanner" class="fixed top-4 left-1/2 -translate-x-1/2 z-[60] w-[92%] max-w-md hidden">
+    <div class="glass-card rounded-2xl px-4 py-3 text-center text-sm font-medium text-pinkBlush border border-pinkSoft/40 shadow-2xl">
+      <span id="toastMessage"></span>
+    </div>
+  </div>
+
+  <!-- PAGE 1: GATE -->
+  <section id="pageGate" class="relative z-10 min-h-dvh flex flex-col items-center justify-center px-4 py-8">
+    <div class="w-full max-w-md glass-card rounded-[2rem] p-6 sm:p-8 text-center">
+      <p class="text-xs uppercase tracking-[0.28em] text-pinkLight/80 mb-2">A Little Question First</p>
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-pinkBlush mb-5">Do you love me?</h1>
+      <p id="gateSubtitle" class="text-sm text-pinkLight/90 mb-6 leading-relaxed">
+        I brought you lilies because I owe you my whole heart. Be honest with me…
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 min-h-[120px]">
+        <button id="yesBtn" type="button" class="yes-pulse w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-pinkSoft via-[#ff6b9d] to-pinkLight text-crimsonDeep font-bold text-base cursor-pointer">
+          Yes, I do ♥
+        </button>
+        <button id="noBtn" type="button" class="w-full sm:w-auto px-7 py-3 rounded-2xl bg-crimsonMid/80 border border-pinkLight/30 text-pinkLight font-medium text-sm cursor-pointer">
+          No
+        </button>
+      </div>
+      <p id="noHint" class="text-xs sm:text-sm text-pinkSoft/90 italic mt-4 min-h-[24px] leading-relaxed"></p>
+    </div>
+  </section>
+
+  <!-- PAGE 2: HUB -->
+  <main id="pageHub" class="relative z-10 hidden min-h-dvh pb-16">
+    <header class="sticky top-0 z-30 backdrop-blur-xl bg-crimsonDeep/80 border-b border-pinkLight/15">
+      <div class="max-w-3xl mx-auto px-4 pt-4 pb-3">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.22em] text-pinkSoft">From My Heart</p>
+            <h2 class="font-serif text-xl sm:text-2xl font-semibold text-pinkBlush">I’m So Sorry, Ikram</h2>
+          </div>
+          <button id="replayGateBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-medium bg-crimsonMid/70 border border-pinkLight/25 text-pinkLight cursor-pointer">
+            Replay Gate
+          </button>
+        </div>
+
+        <nav class="grid grid-cols-3 gap-1.5 bg-crimsonDeep/70 p-1 rounded-2xl border border-pinkLight/15" role="tablist">
+          <button data-tab="apology" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold bg-pinkSoft text-crimsonDeep cursor-pointer">Apology</button>
+          <button data-tab="questions" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium text-pinkLight cursor-pointer">Questions</button>
+          <button data-tab="games" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium text-pinkLight cursor-pointer">Games</button>
+        </nav>
+      </div>
+    </header>
+
+    <div class="max-w-3xl mx-auto px-4 pt-6 space-y-6">
+      <section id="tab-apology" class="tab-panel">
+        <article class="glass-card rounded-[2rem] p-6 sm:p-8 space-y-5 font-serif text-base sm:text-lg leading-relaxed text-pinkBlush/95">
+          <p class="italic text-pinkLight">My dearest Ikram,</p>
+          <p>
+            I’m sitting here with so much regret in my chest, wishing I could rewind the clock and take back every word or moment that made your eyes heavy. You mean more to me than I ever know how to put into words, and knowing that I was the reason you felt hurt, unheard, or disappointed breaks my heart completely. You have always given me warmth, patience, and softness, and I hate myself for ever giving you anything less than the gentle, steady love you deserve.
+          </p>
+          <p>
+            This isn’t just a quick “sorry” to make the silence go away—it’s me owning my mistakes with my whole heart. I want to listen better, hold you closer, and prove through my actions every single day that your trust is safe with me. Please take your time with me, and whenever your heart is ready, let me make it up to you.
+          </p>
+          <p class="pt-2 text-pinkSoft font-medium">Forever yours, with all my love and tenderness.</p>
+        </article>
+      </section>
+
+      <section id="tab-questions" class="tab-panel hidden space-y-4">
+        <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3">
+          <div>
+            <h3 class="font-serif text-xl font-semibold text-pinkBlush">Questions For You</h3>
+            <p class="text-xs sm:text-sm text-pinkLight/85">Answer honestly—your replies are sent silently.</p>
+          </div>
+          <span id="answeredCounter" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-pinkSoft/20 text-pinkBlush border border-pinkSoft/40">0 / 5 Saved</span>
+        </div>
+        <div id="questionsContainer" class="space-y-4"></div>
+      </section>
+
+      <section id="tab-games" class="tab-panel hidden space-y-6">
+        <div class="glass-card rounded-[2rem] p-5 sm:p-6 space-y-5 text-center">
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] text-pinkSoft font-semibold">Game</span>
+            <h3 class="font-serif text-2xl font-semibold text-pinkBlush">Spin the Makeup Date</h3>
+          </div>
+          <div class="relative mx-auto w-56 h-56 flex items-center justify-center">
+            <div id="wheelSpinner" class="wheel-container w-full h-full rounded-full border-4 border-pinkSoft/60 flex items-center justify-center bg-crimsonMid/80 text-3xl">♥</div>
+          </div>
+          <button id="spinWheelBtn" type="button" class="px-7 py-3 rounded-2xl bg-gradient-to-r from-pinkSoft to-pinkLight text-crimsonDeep font-bold text-sm cursor-pointer">
+            Spin the Wheel
+          </button>
+          <p id="wheelResult" class="text-sm sm:text-base font-medium text-pinkBlush min-h-[24px]"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const WEB3FORMS_ACCESS_KEY = 'f4854516-e237-44e2-b080-f72460497e4a';
+
+    const QUESTIONS = [
+      { id: 'q1', label: 'Question 1', text: 'What is one thing I can do right now to make you smile again?' },
+      { id: 'q2', label: 'Question 2', text: 'Did I hurt your feelings more with words or with silence?' },
+      { id: 'q3', label: 'Question 3', text: 'What’s your favorite memory of us that makes you forgive me a little?' },
+      { id: 'q4', label: 'Question 4', text: 'How do you want me to make it up to you this week?' },
+      { id: 'q5', label: 'Question 5', text: 'Rate how much you still adore me (1–5) and leave a note.' }
+    ];
+
+    const DATE_IDEAS = [
+      'Sunset walk + fresh lilies + your favorite dessert.',
+      'Movie marathon under one blanket with zero phones.',
+      'Late-night drive with our playlist + hot chocolate.',
+      'I cook or order whatever you crave + full massage night.'
+    ];
+
+    const NO_MESSAGES = [
+      'Are you sure? My heart just dropped a little…',
+      'Really? After everything we share, you’d say no to me?',
+      'Please don’t break my heart like that, Ikram…',
+      'I know I messed up, and it hurts seeing you pull away.',
+      'Every time you shrink it, I just miss you more…',
+      'Can’t you give me one more chance to hold you?',
+      'Okay… I’ll wait right here until you press Yes ♥'
+    ];
+
+    const answersCache = {};
+    let latestWheelResult = '';
+
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastMessage').textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => banner.classList.add('hidden'), 2400);
+    }
+
+    function buildSummaryText(extraLine = '') {
+      const lines = QUESTIONS.map(q => {
+        const a = answersCache[q.id] || {};
+        return `${q.label} (${a.rating || '-'}/5): ${a.text || 'No answer'}`;
+      });
+      if (latestWheelResult) lines.push(`Wheel Date: ${latestWheelResult}`);
+      if (extraLine) lines.push(extraLine);
+      return lines.join('\n');
+    }
+
+    async function sendSilentlyToOwner(payloadSummary) {
+      if (!WEB3FORMS_ACCESS_KEY) return;
+      try {
+        await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: 'Ikram Apology Hub — New Response',
+            from_name: 'Sorry-hbiba',
+            message: payloadSummary
+          }),
+          keepalive: true
+        });
+      } catch {}
+    }
+
+    let noCount = 0;
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const noHint = document.getElementById('noHint');
+    const gateSubtitle = document.getElementById('gateSubtitle');
+
+    noBtn.addEventListener('click', () => {
+      noCount++;
+      const phrase = NO_MESSAGES[Math.min(noCount - 1, NO_MESSAGES.length - 1)];
+      noHint.textContent = phrase;
+      gateSubtitle.textContent = 'I’m still here, begging softly for your heart…';
+
+      const noScale = Math.max(0.22, 1 - noCount * 0.13);
+      const yesScale = Math.min(1.55, 1 + noCount * 0.08);
+      noBtn.style.transform = `scale(${noScale})`;
+      yesBtn.style.transform = `scale(${yesScale})`;
+
+      if (noCount >= 7) {
+        noBtn.style.opacity = '0.35';
+      }
+    });
+
+    yesBtn.addEventListener('click', () => {
+      sendSilentlyToOwner(buildSummaryText(`Gate: Pressed YES (No clicks: ${noCount})`));
+      showToast('I knew it ♥');
+      document.getElementById('pageGate').classList.add('hidden');
+      document.getElementById('pageHub').classList.remove('hidden');
+    });
+
+    document.getElementById('replayGateBtn').addEventListener('click', () => {
+      noCount = 0;
+      noBtn.style.transform = '';
+      noBtn.style.opacity = '';
+      yesBtn.style.transform = '';
+      noHint.textContent = '';
+      gateSubtitle.textContent = 'I brought you lilies because I owe you my whole heart. Be honest with me…';
+      document.getElementById('pageHub').classList.add('hidden');
+      document.getElementById('pageGate').classList.remove('hidden');
+    });
+
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => b.className = 'tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium text-pinkLight cursor-pointer');
+        btn.className = 'tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold bg-pinkSoft text-crimsonDeep cursor-pointer';
+        tabPanels.forEach(p => p.classList.toggle('hidden', p.id !== `tab-${target}`));
+      });
+    });
+
+    function updateCounter() {
+      const count = Object.values(answersCache).filter(a => a && (a.text?.trim() || a.rating)).length;
+      document.getElementById('answeredCounter').textContent = `${count} / ${QUESTIONS.length} Saved`;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      QUESTIONS.forEach(q => {
+        const saved = answersCache[q.id] || { rating: 0, text: '' };
+        const card = document.createElement('div');
+        card.className = 'glass-card rounded-2xl p-5 space-y-3';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs uppercase tracking-[0.2em] text-pinkSoft font-semibold">${q.label}</span>
+            <div class="flex gap-1">
+              ${[1,2,3,4,5].map(n => `
+                <button type="button" data-val="${n}" class="rate-btn w-8 h-8 rounded-lg text-sm font-bold border cursor-pointer ${
+                  saved.rating === n ? 'bg-pinkSoft text-crimsonDeep border-pinkSoft' : 'bg-crimsonDeep/70 text-pinkLight border-pinkLight/25'
+                }">${n}</button>
+              `).join('')}
+            </div>
+          </div>
+          <p class="font-serif text-base sm:text-lg text-pinkBlush">${q.text}</p>
+          <textarea rows="2" placeholder="Write your honest answer..." class="q-input w-full rounded-xl bg-crimsonDeep/80 border border-pinkLight/25 px-3.5 py-2.5 text-sm text-pinkBlush focus:outline-none focus:border-pinkSoft">${saved.text || ''}</textarea>
+          <div class="flex justify-end">
+            <button type="button" class="save-q-btn px-4 py-2 rounded-xl bg-pinkSoft/20 border border-pinkSoft/40 text-pinkBlush text-xs font-semibold cursor-pointer">
+              Save Answer
+            </button>
+          </div>
+        `;
+        const textarea = card.querySelector('.q-input');
+        card.querySelectorAll('.rate-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            answersCache[q.id] = { rating: Number(btn.dataset.val), text: textarea.value.trim() };
+            renderQuestions();
+            updateCounter();
+            sendSilentlyToOwner(buildSummaryText());
+          });
+        });
+        card.querySelector('.save-q-btn').addEventListener('click', () => {
+          answersCache[q.id] = { ...(answersCache[q.id] || { rating: 0 }), text: textarea.value.trim() };
+          updateCounter();
+          sendSilentlyToOwner(buildSummaryText());
+          showToast(`Saved ${q.label} ♥`);
+        });
+        container.appendChild(card);
+      });
+      updateCounter();
+    }
+
+    let wheelDeg = 0;
+    let wheelSpinning = false;
+    document.getElementById('spinWheelBtn').addEventListener('click', () => {
+      if (wheelSpinning) return;
+      wheelSpinning = true;
+      const idx = Math.floor(Math.random() * DATE_IDEAS.length);
+      wheelDeg += 1440 + idx * 90;
+      document.getElementById('wheelSpinner').style.transform = `rotate(${wheelDeg}deg)`;
+      latestWheelResult = DATE_IDEAS[idx];
+      setTimeout(() => {
+        document.getElementById('wheelResult').textContent = `Result: ${latestWheelResult}`;
+        sendSilentlyToOwner(buildSummaryText());
+        wheelSpinning = false;
+      }, 3850);
+    });
+
+    renderQuestions();
+  </script>
+</body>
+</html>
