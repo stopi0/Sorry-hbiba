@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You — My Apology</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            crimsonDeep: '#1a050a',
+            crimsonMid: '#3b0814',
+            crimsonRose: '#5c0d20',
+            pinkSoft: '#ff8fab',
+            pinkLight: '#ffc2d1',
+            pinkBlush: '#ffe5ec',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom animations & glassmorphism tailored for dark crimson + soft pink aesthetic */
+    body {
+      background: radial-gradient(circle at top, #5c0d20 0%, #2a0610 48%, #1a050a 100%);
+      color: #ffe5ec;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    @keyframes bearBreath {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-6px) scale(1.018); }
+    }
+
+    @keyframes bouquetSway {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.85); opacity: 0; }
+      20% { opacity: 0.7; }
+      100% { transform: translateY(-110vh) scale(1.15); opacity: 0; }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 143, 171, 0.55), 0 12px 30px rgba(255, 143, 171, 0.25); }
+      50% { box-shadow: 0 0 0 12px rgba(255, 143, 171, 0), 0 16px 38px rgba(255, 143, 171, 0.42); }
+    }
+
+    .bear-idle {
+      animation: bearBreath 3.6s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    .bouquet-sway {
+      animation: bouquetSway 3.2s ease-in-out infinite;
+      transform-origin: 50% 85%;
+    }
+
+    .yes-pulse {
+      animation: pulseGlow 2.1s ease-in-out infinite;
+    }
+
+    .glass-card {
+      background: linear-gradient(160deg, rgba(92, 13, 32, 0.52) 0%, rgba(26, 5, 10, 0.78) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 194, 209, 0.22);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 229, 236, 0.14);
+    }
+
+    .ambient-heart {
+      position: fixed;
+      bottom: -40px;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatUp linear forwards;
+      color: rgba(255, 143, 171, 0.35);
+    }
+
+    /* Smooth spin wheel pointer */
+    .wheel-container {
+      transition: transform 3.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-pinkSoft/30 selection:text-pinkBlush">
+
+  <!-- Full-screen Fireworks Canvas (active during Yes celebration) -->
+  <canvas id="fireworksCanvas" class="fixed inset-0 z-50 pointer-events-none hidden"></canvas>
+
+  <!-- Toast / Status Notification Banner (replaces alert/confirm) -->
+  <div id="toastBanner" class="fixed top-4 left-1/2 -translate-x-1/2 z-[60] w-[92%] max-w-md hidden">
+    <div class="glass-card rounded-2xl px-4 py-3 text-center text-sm font-medium text-pinkBlush border border-pinkSoft/40 shadow-2xl">
+      <span id="toastMessage"></span>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 1: OPENING GATE ==================== -->
+  <section id="pageGate" class="relative z-10 min-h-dvh flex flex-col items-center justify-center px-4 py-8">
+    <div class="w-full max-w-md glass-card rounded-[2rem] p-6 sm:p-8 text-center relative overflow-hidden">
+      <!-- Decorative top shimmer -->
+      <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full bg-pinkSoft/15 blur-3xl pointer-events-none"></div>
+
+      <p class="text-xs uppercase tracking-[0.28em] text-pinkLight/80 mb-2">A Little Question First</p>
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-pinkBlush tracking-tight mb-5">
+        Do you love me?
+      </h1>
+
+      <!-- Cute Bear Holding White & Pink Lilies SVG -->
+      <div class="relative mx-auto w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center mb-6">
+        <svg viewBox="0 0 280 280" class="w-full h-full drop-shadow-[0_14px_24px_rgba(0,0,0,0.45)]" role="img" aria-label="Cute bear holding a bouquet of white and pink lilies">
+          <!-- Soft halo behind bear -->
+          <circle cx="140" cy="142" r="102" fill="rgba(255, 143, 171, 0.12)" />
+
+          <g class="bear-idle">
+            <!-- Ears -->
+            <circle cx="76" cy="78" r="28" fill="#8b3a4a" />
+            <circle cx="76" cy="78" r="15" fill="#ff8fab" opacity="0.75" />
+            <circle cx="204" cy="78" r="28" fill="#8b3a4a" />
+            <circle cx="204" cy="78" r="15" fill="#ff8fab" opacity="0.75" />
+
+            <!-- Body -->
+            <ellipse cx="140" cy="198" rx="64" ry="56" fill="#9c4254" />
+            <ellipse cx="140" cy="204" rx="38" ry="34" fill="#ffc2d1" opacity="0.55" />
+
+            <!-- Head -->
+            <ellipse cx="140" cy="122" rx="72" ry="62" fill="#9c4254" />
+
+            <!-- Muzzle -->
+            <ellipse cx="140" cy="140" rx="32" ry="23" fill="#ffe5ec" />
+            <ellipse cx="140" cy="132" rx="10" ry="7" fill="#3b0814" />
+            <path d="M128 147 Q140 158 152 147" stroke="#3b0814" stroke-width="3.5" fill="none" stroke-linecap="round" />
+
+            <!-- Eyes -->
+            <circle cx="110" cy="116" r="8.5" fill="#1a050a" />
+            <circle cx="107" cy="113" r="3" fill="#ffffff" />
+            <circle cx="170" cy="116" r="8.5" fill="#1a050a" />
+            <circle cx="167" cy="113" r="3" fill="#ffffff" />
+
+            <!-- Blush cheeks -->
+            <ellipse cx="90" cy="134" rx="12" ry="7" fill="#ff8fab" opacity="0.65" />
+            <ellipse cx="190" cy="134" rx="12" ry="7" fill="#ff8fab" opacity="0.65" />
+
+            <!-- Arms hugging bouquet -->
+            <ellipse cx="88" cy="186" rx="22" ry="16" transform="rotate(-22 88 186)" fill="#8b3a4a" />
+            <ellipse cx="192" cy="186" rx="22" ry="16" transform="rotate(22 192 186)" fill="#8b3a4a" />
+          </g>
+
+          <!-- Bouquet of White & Pink Lilies -->
+          <g class="bouquet-sway">
+            <!-- Stems & leaves -->
+            <path d="M116 218 L140 256 L164 218 Z" fill="#5c0d20" stroke="#ffc2d1" stroke-width="1.5" />
+            <path d="M118 222 Q140 232 162 222" stroke="#ff8fab" stroke-width="3" fill="none" stroke-linecap="round" />
+            <ellipse cx="106" cy="196" rx="18" ry="8" transform="rotate(-38 106 196)" fill="#2d6a4f" />
+            <ellipse cx="174" cy="196" rx="18" ry="8" transform="rotate(38 174 196)" fill="#2d6a4f" />
+
+            <!-- Lily 1 (Left Pink Lily) -->
+            <g transform="translate(104, 174) rotate(-24)">
+              <ellipse cx="0" cy="-18" rx="9" ry="20" fill="#ff8fab" />
+              <ellipse cx="17" cy="-6" rx="9" ry="20" transform="rotate(72)" fill="#ffc2d1" />
+              <ellipse cx="11" cy="16" rx="9" ry="20" transform="rotate(144)" fill="#ff8fab" />
+              <ellipse cx="-11" cy="16" rx="9" ry="20" transform="rotate(216)" fill="#ffc2d1" />
+              <ellipse cx="-17" cy="-6" rx="9" ry="20" transform="rotate(288)" fill="#ff8fab" />
+              <circle cx="0" cy="0" r="5" fill="#ffd166" />
+            </g>
+
+            <!-- Lily 2 (Right White Lily) -->
+            <g transform="translate(176, 174) rotate(22)">
+              <ellipse cx="0" cy="-18" rx="9" ry="20" fill="#fff5f7" />
+              <ellipse cx="17" cy="-6" rx="9" ry="20" transform="rotate(72)" fill="#ffe5ec" />
+              <ellipse cx="11" cy="16" rx="9" ry="20" transform="rotate(144)" fill="#fff5f7" />
+              <ellipse cx="-11" cy="16" rx="9" ry="20" transform="rotate(216)" fill="#ffe5ec" />
+              <ellipse cx="-17" cy="-6" rx="9" ry="20" transform="rotate(288)" fill="#fff5f7" />
+              <circle cx="0" cy="0" r="5" fill="#ffd166" />
+            </g>
+
+            <!-- Lily 3 (Center Hero Lily) -->
+            <g transform="translate(140, 162)">
+              <ellipse cx="0" cy="-22" rx="10" ry="23" fill="#ffffff" />
+              <ellipse cx="21" cy="-7" rx="10" ry="23" transform="rotate(72)" fill="#ffe5ec" />
+              <ellipse cx="13" cy="19" rx="10" ry="23" transform="rotate(144)" fill="#ffffff" />
+              <ellipse cx="-13" cy="19" rx="10" ry="23" transform="rotate(216)" fill="#ffe5ec" />
+              <ellipse cx="-21" cy="-7" rx="10" ry="23" transform="rotate(288)" fill="#ffffff" />
+              <circle cx="0" cy="0" r="6" fill="#ffb703" />
+            </g>
+
+            <!-- Ribbon bow -->
+            <path d="M127 224 L140 232 L153 224 L140 238 Z" fill="#ff8fab" />
+          </g>
+        </svg>
+      </div>
+
+      <p id="gateSubtitle" class="text-sm text-pinkLight/90 mb-6 leading-relaxed">
+        I brought you lilies because I owe you my whole heart. Be honest with me…
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 min-h-[112px]">
+        <button
+          id="yesBtn"
+          type="button"
+          class="yes-pulse w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-pinkSoft via-[#ff6b9d] to-pinkLight text-crimsonDeep font-bold text-base tracking-wide transition-all duration-300 active:scale-95 cursor-pointer"
+        >
+          Yes, I do ♥
+        </button>
+
+        <button
+          id="noBtn"
+          type="button"
+          class="w-full sm:w-auto px-7 py-3 rounded-2xl bg-crimsonMid/80 border border-pinkLight/30 text-pinkLight font-medium text-sm transition-all duration-300 active:scale-95 cursor-pointer"
+        >
+          No
+        </button>
+      </div>
+
+      <p id="noHint" class="text-xs text-pinkSoft/80 mt-3 min-h-[18px]"></p>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 2: APOLOGY & INTERACTIVE HUB ==================== -->
+  <main id="pageHub" class="relative z-10 hidden min-h-dvh pb-16">
+    <!-- Sticky Header & Navigation Tabs -->
+    <header class="sticky top-0 z-30 backdrop-blur-xl bg-crimsonDeep/80 border-b border-pinkLight/15">
+      <div class="max-w-3xl mx-auto px-4 pt-4 pb-3">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.22em] text-pinkSoft">From My Heart</p>
+            <h2 class="font-serif text-xl sm:text-2xl font-semibold text-pinkBlush">I’m So Sorry, My Love</h2>
+          </div>
+          <button
+            id="replayGateBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl text-xs font-medium bg-crimsonMid/70 border border-pinkLight/25 text-pinkLight hover:bg-crimsonRose/80 transition cursor-pointer"
+          >
+            Replay Gate
+          </button>
+        </div>
+
+        <!-- Tabs -->
+        <nav class="grid grid-cols-4 gap-1.5 bg-crimsonDeep/70 p-1 rounded-2xl border border-pinkLight/15" role="tablist">
+          <button data-tab="apology" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold bg-pinkSoft text-crimsonDeep transition cursor-pointer">
+            Apology
+          </button>
+          <button data-tab="questions" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium text-pinkLight hover:text-pinkBlush transition cursor-pointer">
+            Questions
+          </button>
+          <button data-tab="games" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium text-pinkLight hover:text-pinkBlush transition cursor-pointer">
+            Games
+          </button>
+          <button data-tab="answers" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium text-pinkLight hover:text-pinkBlush transition cursor-pointer">
+            Her Answers
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <div class="max-w-3xl mx-auto px-4 pt-6 space-y-6">
+      <!-- TAB 1: APOLOGY -->
+      <section id="tab-apology" class="tab-panel space-y-5">
+        <article class="glass-card rounded-[2rem] p-6 sm:p-8 relative overflow-hidden">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <span class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-pinkSoft font-semibold">
+              <span>❀</span> Official Apology Letter
+            </span>
+            <button
+              id="toggleEditorBtn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-pinkSoft/15 border border-pinkSoft/40 text-pinkBlush hover:bg-pinkSoft/25 transition cursor-pointer"
+            >
+              Customize Letter
+            </button>
+          </div>
+
+          <div id="letterDisplay" class="space-y-4 font-serif text-base sm:text-lg leading-relaxed text-pinkBlush/95">
+            <p id="letterGreeting" class="italic text-pinkLight">My dearest love,</p>
+            <p id="letterBody1">
+              I hate that my actions or words ever made your heart heavy. You deserve patience, tenderness, and someone who always listens with care—never someone who lets you down.
+            </p>
+            <p id="letterBody2">
+              These lilies are a promise that I’m taking accountability, not just saying words. Thank you for being my favorite person, my safe place, and the best part of every day.
+            </p>
+            <p id="letterSignoff" class="pt-2 text-pinkSoft font-medium">Forever yours, with all my love.</p>
+          </div>
+
+          <!-- Personalizable Letter Drawer -->
+          <div id="letterEditorDrawer" class="hidden mt-6 pt-6 border-t border-pinkLight/20 space-y-4">
+            <p class="text-xs uppercase tracking-[0.18em] text-pinkLight">Personalize Before Sending</p>
+            <div>
+              <label class="block text-xs text-pinkLight/80 mb-1">Greeting</label>
+              <input id="editGreeting" type="text" class="w-full rounded-xl bg-crimsonDeep/80 border border-pinkLight/25 px-3.5 py-2.5 text-sm text-pinkBlush focus:outline-none focus:border-pinkSoft" />
+            </div>
+            <div>
+              <label class="block text-xs text-pinkLight/80 mb-1">Main Apology Paragraph</label>
+              <textarea id="editBody1" rows="3" class="w-full rounded-xl bg-crimsonDeep/80 border border-pinkLight/25 px-3.5 py-2.5 text-sm text-pinkBlush focus:outline-none focus:border-pinkSoft"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs text-pinkLight/80 mb-1">Promise Paragraph</label>
+              <textarea id="editBody2" rows="3" class="w-full rounded-xl bg-crimsonDeep/80 border border-pinkLight/25 px-3.5 py-2.5 text-sm text-pinkBlush focus:outline-none focus:border-pinkSoft"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs text-pinkLight/80 mb-1">Sign-off</label>
+              <input id="editSignoff" type="text" class="w-full rounded-xl bg-crimsonDeep/80 border border-pinkLight/25 px-3.5 py-2.5 text-sm text-pinkBlush focus:outline-none focus:border-pinkSoft" />
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <button id="saveLetterBtn" type="button" class="px-5 py-2.5 rounded-xl bg-pinkSoft text-crimsonDeep font-semibold text-sm cursor-pointer">
+                Save Letter
+              </button>
+              <button id="resetLetterBtn" type="button" class="px-4 py-2.5 rounded-xl bg-crimsonMid border border-pinkLight/25 text-pinkLight text-sm cursor-pointer">
+                Reset Default
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 2: ROMANTIC & STEAMY QUESTIONS -->
+      <section id="tab-questions" class="tab-panel hidden space-y-4">
+        <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h3 class="font-serif text-xl font-semibold text-pinkBlush">Questions For You</h3>
+            <p class="text-xs sm:text-sm text-pinkLight/85">Pick a mood rating, write your answer, and save it to your summary.</p>
+          </div>
+          <span id="answeredCounter" class="inline-flex items-center self-start sm:self-center px-3 py-1.5 rounded-full text-xs font-semibold bg-pinkSoft/20 text-pinkBlush border border-pinkSoft/40">
+            0 / 5 Saved
+          </span>
+        </div>
+
+        <div id="questionsContainer" class="space-y-4"></div>
+      </section>
+
+      <!-- TAB 3: MINI ROMANTIC GAMES -->
+      <section id="tab-games" class="tab-panel hidden space-y-6">
+        <!-- Game 1: Catch the Lilies -->
+        <div class="glass-card rounded-[2rem] p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs uppercase tracking-[0.2em] text-pinkSoft font-semibold">Game 1</span>
+              <h3 class="font-serif text-2xl font-semibold text-pinkBlush">Catch the Lilies</h3>
+            </div>
+            <div class="flex items-center gap-3 text-sm font-semibold">
+              <span class="px-3 py-1.5 rounded-xl bg-crimsonDeep/80 border border-pinkLight/20 text-pinkBlush">
+                Score: <span id="lilyScore">0</span>
+              </span>
+              <span class="px-3 py-1.5 rounded-xl bg-crimsonDeep/80 border border-pinkLight/20 text-pinkSoft">
+                Time: <span id="lilyTime">20</span>s
+              </span>
+            </div>
+          </div>
+
+          <div class="relative w-full h-72 sm:h-80 rounded-2xl overflow-hidden border border-pinkLight/25 bg-crimsonDeep/90">
+            <canvas id="lilyGameCanvas" class="w-full h-full block touch-none"></canvas>
+            <div id="lilyOverlay" class="absolute inset-0 flex flex-col items-center justify-center bg-crimsonDeep/75 backdrop-blur-sm p-4 text-center">
+              <p class="font-serif text-xl text-pinkBlush mb-2">Catch 10+ lilies & hearts</p>
+              <p class="text-xs text-pinkLight/85 mb-4 max-w-xs">Tap or click falling lilies and hearts before they slip away to unlock a secret note.</p>
+              <button id="startLilyGameBtn" type="button" class="px-6 py-3 rounded-2xl bg-pinkSoft text-crimsonDeep font-bold text-sm cursor-pointer active:scale-95 transition">
+                Start Catching
+              </button>
+            </div>
+          </div>
+          <p id="lilyReward" class="text-sm text-pinkLight italic min-h-[20px]"></p>
+        </div>
+
+        <!-- Game 2: Spin the Date Wheel -->
+        <div class="glass-card rounded-[2rem] p-5 sm:p-6 space-y-5 text-center">
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] text-pinkSoft font-semibold">Game 2</span>
+            <h3 class="font-serif text-2xl font-semibold text-pinkBlush">Spin the Makeup Date</h3>
+            <p class="text-xs sm:text-sm text-pinkLight/85 mt-1">Let fate decide how I make it up to you tonight.</p>
+          </div>
+
+          <div class="relative mx-auto w-60 h-60 sm:w-68 sm:h-68 flex items-center justify-center">
+            <!-- Pointer -->
+            <div class="absolute -top-3 z-20 w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-t-[24px] border-t-pinkBlush drop-shadow"></div>
+
+            <!-- Wheel SVG -->
+            <div id="wheelSpinner" class="wheel-container w-full h-full rounded-full border-4 border-pinkSoft/60 shadow-2xl overflow-hidden">
+              <svg viewBox="0 0 200 200" class="w-full h-full">
+                <path d="M100 100 L100 0 A100 100 0 0 1 195.1 69.1 Z" fill="#5c0d20" />
+                <path d="M100 100 L
